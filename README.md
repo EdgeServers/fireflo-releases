@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.17.3, with control panel 0.17.3.0. **Security release, no schema change (1.134.0)**: from 0.17.2 update with `fireflo-install update` without `--migrate`, gateway first, then the control panel; from 0.17.1 or earlier update with `--migrate` as the 0.17.2 notes say. Rollback to 0.17.2 is the binary alone. **Read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.17.3-linux-x86_64.tar.gz` |
-| **SHA-256** | `f66cf50152c5a079185c7e3fbf6da063262670009b10442ebc3171fcd2a5c060` |
-| **Built** | 2026-11-28, from gateway commit `eb901a47` (tag `v0.17.3`) with control panel `v0.17.3.0`, see [the 0.17.3 notes](#0173-with-control-panel-01730) |
-| **Control panel** | 0.17.3.0, included at `panel/`, from commit `9e9b122` (tag `v0.17.3.0`) |
+| **Version** | 0.18.0, with control panel 0.18.0.0. **No schema change (1.134.0)**: from 0.17.2 or 0.17.3 update with `fireflo-install update` without `--migrate`, gateway first, then the control panel; from 0.17.1 or earlier update with `--migrate` as the 0.17.2 notes say. Rollback to 0.17.3 is the binary alone. A platform can follow its accounts' message records over one gRPC stream and look at an account before claiming it (OMNI 1.22.0 uses both); nothing changes until a platform calls them, see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.18.0-linux-x86_64.tar.gz` |
+| **SHA-256** | `846e4fe0253fbdd95c140cc8eab955d40e1523de342f6036cab6af933c82a2cd` |
+| **Built** | 2026-11-30, from gateway commit `b7f44973` (tag `v0.18.0`) with control panel `v0.18.0.0`, see [the 0.18.0 notes](#0180-with-control-panel-01800) |
+| **Control panel** | 0.18.0.0, included at `panel/`, from commit `93fe8e0` (tag `v0.18.0.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.17.3-linux-jvm.tar.gz`, SHA-256 `0af8c83dd9668a56cb975226558467e2dcc414aeb0793bf7dc2ec68e7541b412`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.18.0-linux-jvm.tar.gz`, SHA-256 `8c50c6e4baf44cc9aa7181c46ad6f75c0ff6d890f8d480f9a1656ae605b3339f`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.17.3-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.18.0-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.17.3-linux-jvm.tar.gz && cd fireflo-0.17.3-linux-jvm
+tar xzf fireflo-0.18.0-linux-jvm.tar.gz && cd fireflo-0.18.0-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.17.3-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.18.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.17.3-linux-x86_64.tar.gz
-cd fireflo-0.17.3-linux-x86_64
+tar xzf fireflo-0.18.0-linux-x86_64.tar.gz
+cd fireflo-0.18.0-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -293,7 +293,7 @@ form of this — one box, an install already running, a broker on its own host �
 is in [Install and configure Kafka](#install-and-configure-kafka).
 
 **The customer-facing REST panel** is optional and installs the same way from
-`rest-panel/scripts/`. **0.17.3 does not carry it**: take it from the 0.11.0
+`rest-panel/scripts/`. **0.18.0 does not carry it**: take it from the 0.11.0
 tarball (commit `42d506e` of this repository), where it is 0.11.0.0 and
 unchanged since. It needs its **own** database — never the gateway's,
 whose schema is version-checked and would meet tables it does not know about.
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.17.3-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.18.0-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.17.3-linux-x86_64
+cd fireflo-0.18.0-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.17.2's tarballs (with control panel 0.17.2.0) are in this
+withdrawn and their tarballs removed from this tree. 0.17.3's tarballs (with control panel 0.17.3.0) are in this
+repository's history at commit `83b3b03`. 0.17.2's tarballs (with control panel 0.17.2.0) are in this
 repository's history at commit `948ff23`. 0.16.2's tarballs (with control panel 0.16.2.0) are in this
 repository's history at commit `9633487`. 0.16.1's last tarballs (with control panel 0.16.1.1) are in this
 repository's history at commit `ec8df96`; its first (with control panel 0.16.1.0) are in this
@@ -655,6 +656,75 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.18.0 with control panel 0.18.0.0
+
+**A platform can now follow every message of its accounts over one gRPC stream, and look at an account before it
+takes it over. No schema change (1.134.0 on both sides): update from 0.17.3 with `fireflo-install update`
+without `--migrate`, gateway first, then the control panel.** Rollback to 0.17.3 is the binary alone. Six new
+configuration keys, every one with a default that needs no setting. Gateway `b7f44973` (tag `v0.18.0`), control
+panel 0.18.0.0 (`93fe8e0`, tag `v0.18.0.0`). 0.18.0 contains everything in 0.17.3.
+
+**Nothing changes for an install until a platform uses the new calls.** OMNI 1.22.0 uses both: its Gateway
+traffic page needs the gateway capability `grpc_cdr`, and its gateway account mapping needs `account_peek`. An
+older OMNI keeps working against 0.18.0 unchanged.
+
+**What is new**
+
+- **Message records over one gRPC stream** (`CdrService.Subscribe`, capability `grpc_cdr`). A platform session
+  receives one record per message for every account the platform holds, however the message came in (SMPP,
+  REST or gRPC): who sent it, to whom, the price charged and how it ended. Final states that arrive later
+  follow on the same stream. The message text and the vendor cost are never sent.
+- **It is not a queue.** Each batch carries two cursors. A platform stores them with the records and sends them
+  back after a break; the stream starts again where it stopped, and nothing is lost. A record may come twice,
+  never zero times.
+- **The stream keeps the gateway safe.** Each read covers at most one day of history and uses the read-only
+  database pool, not the one that stores messages. Only two such reads run at once on a node. A read that is
+  slow does not end the stream: the stream waits, then reads less at a time, and speeds up again on its own.
+  The log shows `grpc.cdr.read.slow` when this starts and `grpc.cdr.read.recovered` when it ends.
+- **A caught-up stream** checks for new records every 2 seconds and sends an empty "still here" batch every
+  10 seconds. New accounts of the platform join an open stream within 30 seconds.
+- **A look at an account before a claim** (`peekAccount`, capability `account_peek`). Before a platform takes
+  over an account made in the control panel, it can see that account's balance, products, logins (never a
+  password or key) and tags, without changing anything. It is refused exactly where the claim itself would be
+  refused: an account another platform holds shows nothing.
+- **A scheduled REST batch never starts early.** It could start up to one millisecond before its time.
+
+**New configuration keys**
+
+None is in the settings registry yet, so the control panel does not list them: enter one by name (Gateway
+settings → Add a key) or in the configuration file. All are read on use, so a change needs no restart. A value
+of 0 or less means the default.
+
+| Key | Applies to | Default | What it limits |
+|---|---|---|---|
+| `smsg.grpc.cdr.poll.millis` | each record stream (set for the whole gateway) | 2000 (100 to 60000) | How long a caught-up stream waits before it looks for new records again |
+| `smsg.grpc.cdr.batch.max` | each batch (set for the whole gateway) | 500 (at most 1000) | The most messages, and the most final states, in one batch. A platform may ask for fewer, not more |
+| `smsg.grpc.cdr.since.max.hours` | each new stream (set for the whole gateway) | 48 (at most 744) | How far back a new stream, with no cursor, may start. It is also where it starts if the platform names no time |
+| `smsg.grpc.cdr.read.timeout.millis` | each database statement of a record read | 2000 (100 to 30000) | How long one statement may run before the database stops it. The stream then waits and reads less at a time |
+| `smsg.grpc.cdr.reads.max` | each gateway node, all streams and platforms together | 2 (at most 16) | How many record reads run at once; the others wait their turn. Keep it below the read-only pool's size (4) |
+| `smsg.grpc.session.max.cdrstreams` | each gRPC session, on each node | 2 | How many record streams one session may hold open. A third is refused with `TOO_MANY_CALLS`. Streams also count toward the 0.17.3 limits per connection and per client address |
+
+**Known**
+
+- The new keys have no field or help in the control panel yet.
+- Final states recorded before schema 1.102.0 carry no account and are not on the stream.
+- `peekAccount` shows no currency for an account whose balance was stored without one.
+- The control panel is unchanged apart from its version.
+
+**How it was checked**
+
+- The full test suite on the release commit: 3,495 tests, none failing (2,819 core, 518 REST and gRPC, 146 HTTP-level, 12 application). The native binary's smoke test. The control panel's
+  type check, lint and 2,044 tests.
+- Live on a staging gateway running a build of this code (an SMPP simulator, a test build of OMNI):
+  - Record stream: seven start points from 10 minutes to 48 hours back, each caught up within about 2 seconds,
+    heartbeats every 10 seconds, and no slow-down of message storage. Two streams at once both ran; a third on
+    the same session was refused `TOO_MANY_CALLS`.
+  - Resume: a stream stopped part way and resumed from its cursors gave every record once, with no gap.
+  - Every record OMNI showed matched the gateway's, by count and by id, for SMPP, REST and OMNI sends.
+  - `peekAccount`: the platform's own account showed every fact, a made-up id answered not found, accounts held
+    by others answered owned with nothing shown, and a control-panel account answered unowned with its facts.
+- Not run: the gateway's database-backed test classes (they need a container).
 
 ### 0.17.3 with control panel 0.17.3.0
 
