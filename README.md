@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.18.0, with control panel 0.18.0.0. **No schema change (1.134.0)**: from 0.17.2 or 0.17.3 update with `fireflo-install update` without `--migrate`, gateway first, then the control panel; from 0.17.1 or earlier update with `--migrate` as the 0.17.2 notes say. Rollback to 0.17.3 is the binary alone. A platform can follow its accounts' message records over one gRPC stream and look at an account before claiming it (OMNI 1.22.0 uses both); nothing changes until a platform calls them, see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.18.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `846e4fe0253fbdd95c140cc8eab955d40e1523de342f6036cab6af933c82a2cd` |
-| **Built** | 2026-11-30, from gateway commit `b7f44973` (tag `v0.18.0`) with control panel `v0.18.0.0`, see [the 0.18.0 notes](#0180-with-control-panel-01800) |
-| **Control panel** | 0.18.0.0, included at `panel/`, from commit `93fe8e0` (tag `v0.18.0.0`) |
+| **Version** | 0.18.1, with control panel 0.18.1.0. **No schema change (1.134.0)**: from 0.17.2, 0.17.3 or 0.18.0 update with `fireflo-install update` without `--migrate`, gateway first, then the control panel; from 0.17.1 or earlier update with `--migrate` as the 0.17.2 notes say. Rollback to 0.18.0 is the binary alone. A platform can switch an SMPP login back on; switching a login off now also ends its live sessions; a rate rule placed on a reseller's customer now restricts where it may send (OMNI 1.24.1 uses both). **Read [the 0.18.1 notes](#0181-with-control-panel-01810) before updating** if you placed rate rules on a reseller's customer by hand. From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.18.1-linux-x86_64.tar.gz` |
+| **SHA-256** | `d2716f41c0f9c7be6d4e3d24347c0dc3d857b3db53616121a494f2204e00405e` |
+| **Built** | 2026-12-01, from gateway commit `b0158044` (tag `v0.18.1`) with control panel `v0.18.1.0`, see [the 0.18.1 notes](#0181-with-control-panel-01810) |
+| **Control panel** | 0.18.1.0, included at `panel/`, from commit `0427bdb` (tag `v0.18.1.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.18.0-linux-jvm.tar.gz`, SHA-256 `8c50c6e4baf44cc9aa7181c46ad6f75c0ff6d890f8d480f9a1656ae605b3339f`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.18.1-linux-jvm.tar.gz`, SHA-256 `ea9cb79dda55daa56403d55d8efed5f85bef3568b8a8fc9a6b218f9e6ad14cb2`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.18.0-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.18.1-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.18.0-linux-jvm.tar.gz && cd fireflo-0.18.0-linux-jvm
+tar xzf fireflo-0.18.1-linux-jvm.tar.gz && cd fireflo-0.18.1-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.18.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.18.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.18.0-linux-x86_64.tar.gz
-cd fireflo-0.18.0-linux-x86_64
+tar xzf fireflo-0.18.1-linux-x86_64.tar.gz
+cd fireflo-0.18.1-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -293,7 +293,7 @@ form of this — one box, an install already running, a broker on its own host �
 is in [Install and configure Kafka](#install-and-configure-kafka).
 
 **The customer-facing REST panel** is optional and installs the same way from
-`rest-panel/scripts/`. **0.18.0 does not carry it**: take it from the 0.11.0
+`rest-panel/scripts/`. **0.18.1 does not carry it**: take it from the 0.11.0
 tarball (commit `42d506e` of this repository), where it is 0.11.0.0 and
 unchanged since. It needs its **own** database — never the gateway's,
 whose schema is version-checked and would meet tables it does not know about.
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.18.0-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.18.1-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.18.0-linux-x86_64
+cd fireflo-0.18.1-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.17.3's tarballs (with control panel 0.17.3.0) are in this
+withdrawn and their tarballs removed from this tree. 0.18.0's tarballs (with control panel 0.18.0.0) are in this
+repository's history at commit `4c79c5e`. 0.17.3's tarballs (with control panel 0.17.3.0) are in this
 repository's history at commit `83b3b03`. 0.17.2's tarballs (with control panel 0.17.2.0) are in this
 repository's history at commit `948ff23`. 0.16.2's tarballs (with control panel 0.16.2.0) are in this
 repository's history at commit `9633487`. 0.16.1's last tarballs (with control panel 0.16.1.1) are in this
@@ -656,6 +657,75 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.18.1 with control panel 0.18.1.0
+
+**A platform can switch an SMPP login back on, a switched-off login no longer stays connected, and a reseller's
+customer is kept to its own allowed countries. No schema change (1.134.0 on both sides): update from 0.18.0 with
+`fireflo-install update` without `--migrate`, gateway first, then the control panel.** Rollback to 0.18.0 is the
+binary alone. No new configuration key. Gateway `b0158044` (tag `v0.18.1`), control panel 0.18.1.0 (`0427bdb`,
+tag `v0.18.1.0`). 0.18.1 contains everything in 0.18.0.
+
+**Works with OMNI 1.24.1.** OMNI 1.24.1 uses the new capability `login_enable` to hold a business's SMPP logins
+back while SMS is held for it and to switch them back on afterwards; on an older gateway it switches nothing off.
+It also writes each reseller customer's allowed countries to the gateway, which 0.18.1 now enforces for SMPP
+sends. An older OMNI keeps working against 0.18.1 unchanged.
+
+**At a glance**
+
+- Database: no change. Schema 1.134.0 on both sides, no migration, no `--migrate`.
+- Settings: none new, none changed.
+- Capabilities: `login_enable` (new, always announced).
+- Control panel: version only. No new screen or button.
+
+**What is new**
+
+- **Switch an SMPP login back on** (`enableLogin`, capability `login_enable`, in the platform GraphQL API, and
+  `POST /manage/accounts/{id}/logins/{systemId}/enable?ref=…` in the signed REST API). It undoes `disableLogin`:
+  the login comes back with the same system id and password, so the customer's SMPP client binds again as it was.
+  The gateway that takes the call accepts the next bind at once, with no restart; other gateway nodes follow at
+  their next configuration check. Calling it for a login that is already on changes nothing and still succeeds.
+  It is refused when the login does not exist on that account (or was deleted), when another login was given
+  the same system id while this one was off (`SYSTEM_ID_TAKEN`), when the account is archived, and when the
+  account belongs to another platform.
+
+**What behaves differently**
+
+- **Switching a login off now ends its live sessions.** Before, a customer already bound with a login stayed
+  connected after the login was switched off, until it unbound by itself. Now the gateway that takes the call
+  closes those sessions at once, and every other node closes its own at its next configuration check (the log
+  shows `credential.switched_off`). This holds however the login is switched off: `disableLogin`, the reseller
+  API, the control panel's login switch, or archiving the account. Suspending an account is unchanged: its
+  sessions are not closed by this. A client that kept retrying while its login was off may be paused for up to
+  30 seconds by the bind back-off after the login is switched back on; it clears by itself.
+- **REST `DELETE /manage/accounts/{id}/logins/{systemId}` needs its `ref`.** Without one it answers 400 with the
+  code `REF_REQUIRED`, like every other `/manage` route that names an account. Before, it was a 400 with no code.
+- **A rate rule on a reseller's customer now restricts it.** A reseller's customer (a units account) is priced by
+  its reseller's tariff, and rules on the customer's own account used to be ignored. Now, when a units account
+  has any rate rule of its own, it may send only where one of those rules matches the product and destination.
+  Anything else is refused at submit, before anything is charged or any unit taken: SMPP `0x418`, REST
+  `UNRATED`, recorded as unrated, the same answer a direct customer gets outside its own tariff. A price quote
+  and the control panel's message tester show no price there either. The rules never set the price; the
+  reseller's tariff still does. A units account with no rule of its own may send anywhere its reseller's tariff
+  prices, as before. **Check before updating:** a rule placed by hand on a units account was ignored until now
+  and starts restricting it after the update.
+
+**Known**
+
+- A message a vendor accepted and then reported as rejected or undeliverable stays charged, as before. Refusals
+  the gateway itself makes after accepting a message are refunded once, units included.
+- A country whose numbers sit inside another country's prefix (Canada inside `+1`) is let through when only the
+  wider country is allowed, because a rate rule cannot say "not".
+- The control panel is unchanged apart from its version.
+
+**How it was checked**
+
+- The full test suite on the commit under the release commit: 3,544 tests, none failing (2,858 core, 525 REST and gRPC, 149 HTTP-level, 12 application). The native binary's smoke test. The control panel's type check, lint and 2,044 tests.
+- Live on a staging gateway running a test build of the login switch (an SMPP simulator, a test build of
+  OMNI 1.24.1): that run found the reseller's customer accepted for a country it was not allowed, which this
+  release fixes. A second run on a test build of the same code (only the version differs) passed: the
+  customer was refused when submitting to a country it isn't allowed, nothing was charged, and its allowed countries still sent.
+- Not run: the gateway's database-backed test classes (they need a container). The new cases in them compile.
 
 ### 0.18.0 with control panel 0.18.0.0
 
