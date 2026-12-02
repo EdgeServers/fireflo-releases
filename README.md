@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.18.1, with control panel 0.18.1.0. **No schema change (1.134.0)**: from 0.17.2, 0.17.3 or 0.18.0 update with `fireflo-install update` without `--migrate`, gateway first, then the control panel; from 0.17.1 or earlier update with `--migrate` as the 0.17.2 notes say. Rollback to 0.18.0 is the binary alone. A platform can switch an SMPP login back on; switching a login off now also ends its live sessions; a rate rule placed on a reseller's customer now restricts where it may send (OMNI 1.24.1 uses both). **Read [the 0.18.1 notes](#0181-with-control-panel-01810) before updating** if you placed rate rules on a reseller's customer by hand. From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.18.1-linux-x86_64.tar.gz` |
-| **SHA-256** | `d2716f41c0f9c7be6d4e3d24347c0dc3d857b3db53616121a494f2204e00405e` |
-| **Built** | 2026-12-01, from gateway commit `b0158044` (tag `v0.18.1`) with control panel `v0.18.1.0`, see [the 0.18.1 notes](#0181-with-control-panel-01810) |
-| **Control panel** | 0.18.1.0, included at `panel/`, from commit `0427bdb` (tag `v0.18.1.0`) |
+| **Version** | 0.18.2, with control panel 0.18.2.0. **Schema 1.135.0**: from 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.1 is the binary alone (0.18.1 runs against 1.135.0). A refused submit is now never sent and never charged; a hand-off the broker did not confirm gets its money and units back at once instead of after 26 hours; a send carrying a `client_ref` is never sent twice (OMNI 1.26.1 builds on all three). **Read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are now refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.18.2-linux-x86_64.tar.gz` |
+| **SHA-256** | `9abce0a1b43016558d2c3d6a6529e52b0270bd39500801fdec5d6072660a4ebe` |
+| **Built** | 2026-12-02, from gateway commit `6144fa49` (tag `v0.18.2`) with control panel `v0.18.2.0`, see [the 0.18.2 notes](#0182-with-control-panel-01820) |
+| **Control panel** | 0.18.2.0, included at `panel/`, from commit `3ceba7c` (tag `v0.18.2.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.18.1-linux-jvm.tar.gz`, SHA-256 `ea9cb79dda55daa56403d55d8efed5f85bef3568b8a8fc9a6b218f9e6ad14cb2`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.18.2-linux-jvm.tar.gz`, SHA-256 `bc4010d2179a602cbf01cf312437f4f4de435f7bb004ca399e0ee533cbbb365a`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.18.1-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.18.2-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.18.1-linux-jvm.tar.gz && cd fireflo-0.18.1-linux-jvm
+tar xzf fireflo-0.18.2-linux-jvm.tar.gz && cd fireflo-0.18.2-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.18.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.18.2-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.18.1-linux-x86_64.tar.gz
-cd fireflo-0.18.1-linux-x86_64
+tar xzf fireflo-0.18.2-linux-x86_64.tar.gz
+cd fireflo-0.18.2-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.18.1-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.18.2-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.18.1-linux-x86_64
+cd fireflo-0.18.2-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -657,6 +657,83 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.18.2 with control panel 0.18.2.0
+
+**A refused submit is now never sent and never charged. A submit whose hand-off timed out gets its money and units back
+at once instead of after 26 hours. A send that carries a `client_ref` is never sent twice. Schema 1.135.0: update
+from 0.18.1 with `fireflo-install update --migrate`, gateway first, then the control panel.** The 0.18.1 binary runs
+against 1.135.0 unchanged, so a rollback is the binary alone. No new configuration key. Gateway `6144fa49` (tag
+`v0.18.2`), control panel 0.18.2.0 (`3ceba7c`, tag `v0.18.2.0`). 0.18.2 contains everything in 0.18.1.
+
+**Works with OMNI 1.26.1.** OMNI 1.26.1 retries a gateway refusal as a new send, charges every gateway message once,
+and matches a hand-off it lost against the gateway's records instead of sending it again. An older OMNI keeps working
+against 0.18.2. Its retries are no longer at risk of being sent twice, but it may wait longer before failing a send
+the gateway refused.
+
+**At a glance**
+
+- Database: one nullable column, `ingress_outcome_unknown.voided_at`, and a partial index on it (V1.135.0). Nothing is
+  rewritten. Update with `--migrate`.
+- Settings: none new, none changed.
+- Control panel: expects schema 1.135.0. The Refused page names four new reasons: `outcomeUnknown` (new meaning),
+  `answerUndelivered`, `clientRefUnchecked` and `clientRefInFlight`.
+- Only the Kafka backbone is affected. The in-memory queue never leaves a hand-off unanswered.
+
+**Why.** In a load test on 2026-12-01 the staging server's disk stalled. Three things went wrong with money:
+- **Refused, then sent and charged.** The gateway answered SMPP 0x14 (refused) to 300 submits. 83 of them were sent
+  about 90 seconds later anyway, and charged.
+- **Never answered, then sent and charged.** Hundreds of submits were sent minutes after the customer had
+  disconnected, so the customer never got a message id for them.
+- **Sent twice under one reference.** 45 OMNI messages were sent twice under the same `client_ref`.
+
+Any customer retrying after these (as it should) got a duplicate and paid twice. Money and units for every such
+refusal were held for 26 hours.
+
+**What behaves differently**
+
+- **A submit whose hand-off to the broker timed out** (the 10 s producer delivery timeout) is **cancelled**:
+  - its money and units go back before the answer;
+  - SMPP answers 0x14 with no message id, like every other refusal;
+  - REST, gRPC and platform keep their answers (`503 OUTCOME_UNKNOWN`, gRPC `UNKNOWN`);
+  - the router drops the message if the broker writes it late;
+  - its `client_ref` is freed, so a retry is a new message.
+  - Refused page: `outcomeUnknown`.
+- **A submit whose OK could not reach the customer** (the SMPP session closed before the answer) is cancelled the
+  same way. The router drops it and refunds it. If it had already been sent, it stays charged, because it was sent.
+  - Refused page: `answerUndelivered`.
+- **A send with a `client_ref`:**
+  - It is refused with the retryable `DB_UNAVAILABLE` answer (REST 503, `Retry-After: 5`) when the gateway cannot
+    check that reference. Refused page: `clientRefUnchecked`.
+  - It is also refused that way while a first send under the same reference is still in flight after 6.5 s.
+    Refused page: `clientRefInFlight`.
+  - Before, both cases sent a second copy. A send without a `client_ref` is unaffected.
+- **Refunds happen once.** Every refund of a cancelled submit is taken at most once (the `vendor_queue_expiry`
+  claim), across restarts and nodes.
+- **Refund timing.** A cancellation whose refund could not be taken at once (database down) is settled within about
+  15 minutes, not 26 hours. Rows from before this release keep their old meaning and timing.
+
+**Known limits**
+
+- **A late write can still be sent.** If the broker writes a timed-out message and the router sends it before the
+  cancellation is known, it is sent although the customer was told it was refused and refunded. The cost falls on
+  the gateway, never the customer.
+- **A crash can lose a cancellation.** A crash in the milliseconds between the answer and writing the cancellation
+  loses it; the refund stands.
+- **A dead node can strand a reference.** A `client_ref` whose first send's node died before the message reached a
+  vendor stays refused (retryable) until its window passes (24 h).
+- **A database outage blocks references.** While the gateway's database is down, every send that carries a
+  `client_ref` is refused (retryable).
+- **Multi-node installs.** With several nodes, each node learns the others' cancellations within about a second.
+  Every install today is single-node.
+
+**Checks.**
+- Full suite on the release code: 3,424 pass (core 2,887, REST 525, app 12).
+- Database-backed tests on PostgreSQL:
+  - money under a slow database: 1,845 timed-out hand-offs, all refused and refunded once, charged = priced exactly;
+  - `client_ref` claims, resolver, units refunds: all pass.
+- Control panel: 2,045 tests, tsc, eslint.
+- The staging load test is to be re-run on this build.
 
 ### 0.18.1 with control panel 0.18.1.0
 
