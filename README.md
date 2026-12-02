@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.18.2, with control panel 0.18.2.0. **Schema 1.135.0**: from 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.1 is the binary alone (0.18.1 runs against 1.135.0). A refused submit is now never sent and never charged; a hand-off the broker did not confirm gets its money and units back at once instead of after 26 hours; a send carrying a `client_ref` is never sent twice (OMNI 1.26.1 builds on all three). **Read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are now refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.18.2-linux-x86_64.tar.gz` |
-| **SHA-256** | `9abce0a1b43016558d2c3d6a6529e52b0270bd39500801fdec5d6072660a4ebe` |
-| **Built** | 2026-12-02, from gateway commit `6144fa49` (tag `v0.18.2`) with control panel `v0.18.2.0`, see [the 0.18.2 notes](#0182-with-control-panel-01820) |
-| **Control panel** | 0.18.2.0, included at `panel/`, from commit `3ceba7c` (tag `v0.18.2.0`) |
+| **Version** | 0.18.3, with control panel 0.18.3.0. **No schema change (1.135.0)**: from 0.18.2 update with `fireflo-install update`, no `--migrate`, gateway first, then the control panel; from 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.2 is the binary alone. A vendor that reads its queue again after a broker or gateway restart no longer refunds, expires or resends messages it already sent (Kafka backbone). See [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.18.3-linux-x86_64.tar.gz` |
+| **SHA-256** | `2db3bf09d1b5113e46234b019196a0f0afaf6fb95f2050e19181400591a3cad2` |
+| **Built** | 2026-12-03, from gateway commit `e2f64778` (tag `v0.18.3`) with control panel `v0.18.3.0`, see [the 0.18.3 notes](#0183-with-control-panel-01830) |
+| **Control panel** | 0.18.3.0, included at `panel/`, from commit `28109ee` (tag `v0.18.3.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.18.2-linux-jvm.tar.gz`, SHA-256 `bc4010d2179a602cbf01cf312437f4f4de435f7bb004ca399e0ee533cbbb365a`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.18.3-linux-jvm.tar.gz`, SHA-256 `ffd5c241188099726a87a53990409bd6a37c538b9f045c277483e5b8833170b0`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.18.2-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.18.3-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.18.2-linux-jvm.tar.gz && cd fireflo-0.18.2-linux-jvm
+tar xzf fireflo-0.18.3-linux-jvm.tar.gz && cd fireflo-0.18.3-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.18.2-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.18.3-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.18.2-linux-x86_64.tar.gz
-cd fireflo-0.18.2-linux-x86_64
+tar xzf fireflo-0.18.3-linux-x86_64.tar.gz
+cd fireflo-0.18.3-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.18.2-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.18.3-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.18.2-linux-x86_64
+cd fireflo-0.18.3-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,9 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.18.0's tarballs (with control panel 0.18.0.0) are in this
+withdrawn and their tarballs removed from this tree. 0.18.2's tarballs (with control panel 0.18.2.0) are in this
+repository's history at commit `ce95ff0`. 0.18.1's tarballs (with control panel 0.18.1.0) are in this
+repository's history at commit `c9dee7d`. 0.18.0's tarballs (with control panel 0.18.0.0) are in this
 repository's history at commit `4c79c5e`. 0.17.3's tarballs (with control panel 0.17.3.0) are in this
 repository's history at commit `83b3b03`. 0.17.2's tarballs (with control panel 0.17.2.0) are in this
 repository's history at commit `948ff23`. 0.16.2's tarballs (with control panel 0.16.2.0) are in this
@@ -657,6 +659,80 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.18.3 with control panel 0.18.3.0
+
+**A vendor that reads its queue again no longer refunds, expires or resends messages it already sent. No schema
+change (stays 1.135.0): update from 0.18.2 with `fireflo-install update`, without `--migrate`, gateway first, then the
+control panel.** Rollback to 0.18.2 is the binary alone. One new, optional setting. Gateway `e2f64778` (tag
+`v0.18.3`), control panel 0.18.3.0 (`28109ee`, tag `v0.18.3.0`). 0.18.3 contains everything in 0.18.2.
+
+**At a glance**
+
+- Database: no change. The gateway reads three tables it already had (`cdr_submit`, `cdr_final`,
+  `vendor_queue_expiry`, and the archive views for messages older than 48 hours). Nothing is written or altered.
+- Settings: one new key, `smsg.kafka.vendor.headofline.seconds`. Scope: the whole gateway, every vendor. Default 300.
+  0 switches the check off. Read at start. It is not listed in the control panel's settings page; the gateway reads it
+  from the settings table or the properties file all the same.
+- Control panel: 0.18.3.0 differs from 0.18.2.0 in its version only, so the panel and the gateway show as a matched
+  pair.
+- Only the Kafka backbone is affected.
+
+**Why.** On 2026-12-02 a production gateway and its broker restarted after a storage fault. Four vendors' saved
+positions in Kafka were unusable on five of six partitions, so the gateway read 7 to 10 days of each vendor's queue
+again. Every one of those messages had been sent. Because they were older than the 24-hour vendor expiry, the gateway
+closed each one out as EXPIRED: 2,896,275 messages refunded, each with an EXPIRED receipt. Messages younger than 24
+hours would have been sent a second time. While the gateway worked through the re-read, the vendors showed a backlog of
+millions and customers were refused with `vendorBacklog`.
+
+**What behaves differently**
+
+- **A message read again is checked before anything is done with it.** Once per read, the gateway asks the call
+  records about every message that may have been delivered before. A message that this vendor already accepted, that
+  already ended, or that was already closed out is dropped: not sent, not refunded, no receipt, no call record.
+  - Log: `kafka.vendor.replay.dropped worker=… records=N total=N`, at most once every ten seconds.
+  - Metric: `fireflo_kafka_vendor_replay_dropped_total` per vendor.
+- **When the database does not answer, nothing is sent unverified.** Those messages are held, and asked about again
+  every five seconds (`kafka.vendor.replay.verify.failed`).
+- **The expiry step asks the same question before it refunds**, including for a vendor that no gateway node is
+  running (`vendor.expired.skipped`).
+- **One unfinished message no longer holds a busy vendor's saved position for good.** If the first unfinished message
+  of a partition stays unfinished for `smsg.kafka.vendor.headofline.seconds` while messages behind it are sent, the
+  gateway logs it once with where it stopped (`kafka.vendor.headofline.stuck … state=…`), puts it back at the end of
+  the vendor's queue, where it is checked as above before it is sent, and lets the saved position move on. Before,
+  only an idle vendor was repaired this way.
+
+**Tested**
+
+- Staging, 2026-12-03: 4,000 messages sent through the simulator vendor, 2,000 of them older than a shortened expiry;
+  the gateway was stopped, the vendor's saved position moved back to before all of them, and the gateway started.
+
+  | After the rewind | 0.18.3 | 0.18.2 |
+  |---|---|---|
+  | Messages refunded | 0 | 2,000 |
+  | Marked EXPIRED | 0 | 2,000 |
+  | Sent to the simulator again | 0 | 2,000 |
+
+  0.18.3 cleared the 4,000 in about ten seconds.
+- Full suite: core 2,907, REST 525, app 12, no failures; 0 style violations. 20 of the core tests are new for this
+  release.
+- Not run live: the recovery of a stuck message, the database being away during a re-read, and a re-read of messages
+  older than 48 hours. Those are covered by unit tests only.
+
+**Known in this release**
+
+- A long message is judged by its first part. If the gateway crashes in the instant between part 1 being accepted and
+  the other parts going out, those parts are not sent after a re-read. 0.18.2 sent the whole message again.
+- A message that was re-routed to another vendor and accepted there is not recognised at the first vendor, and may be
+  sent there again after a re-read. It is charged once, as before.
+- While a large re-read is being checked, the vendor's lag still counts as backlog, so customers may be refused
+  `vendorBacklog` for that vendor until it has caught up. That now takes seconds to minutes, not hours.
+- Call records still waiting in the gateway's local write-behind log right after a restart are not seen by the check.
+- The test `theFeedWakesOnSettle` fails about one run in six on 0.18.2 as well; it is a timing race in the test.
+
+**Updating.** As for any release without a schema change: `fireflo-install update` without `--migrate`, gateway
+first, then the control panel (see "Updating" in this README). After the gateway starts, `kafka.vendor.replay.dropped`
+lines for a few records are normal: they are the messages the previous run had in hand when it stopped.
 
 ### 0.18.2 with control panel 0.18.2.0
 
