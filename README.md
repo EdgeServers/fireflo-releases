@@ -664,7 +664,7 @@ for now.
 ### 0.18.4 with control panel 0.18.4.0
 
 **One state record per message (recording only in this release), vendor send lanes that follow the vendor's speed, a
-command that tells you what your `fireflo.env` is missing, and six fixes to money and duplicate sends. Schema
+command that tells you what your `fireflo.env` is missing, and five fixes to money and duplicate sends. Schema
 1.136.0: update from 0.18.3 with `fireflo-install update --migrate`, gateway first, then the control panel.**
 Rollback to 0.18.3 is the binary alone; 0.18.3 runs on schema 1.136.0. Gateway `ea70d5c2` (tag `v0.18.4`), control
 panel 0.18.4.0 (`60c1f45`, tag `v0.18.4.0`). 0.18.4 contains everything in 0.18.3.
