@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.18.4, with control panel 0.18.4.0. **Schema 1.136.0**: from 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.3 is the binary alone. One state record per message (recording only), send lanes that follow a vendor's speed, `fireflo env check`, and fixes to money and duplicate sends. **Read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.18.4-linux-x86_64.tar.gz` |
-| **SHA-256** | `deb0dc4c90fcd2940e35d4b2c8425efff8ec504287f372ae4afa0293f5c92d7f` |
-| **Built** | 2026-12-03, from gateway commit `ea70d5c2` (tag `v0.18.4`) with control panel `v0.18.4.0`, see [the 0.18.4 notes](#0184-with-control-panel-01840) |
-| **Control panel** | 0.18.4.0, included at `panel/`, from commit `60c1f45` (tag `v0.18.4.0`) |
+| **Version** | 0.18.5, with control panel 0.18.5.0. **Schema 1.136.0, unchanged from 0.18.4**: from 0.18.4 update with `fireflo-install update` (no `--migrate`); from 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.4 is the binary alone. One addition: a platform can ask what one message was sent with (coding, flags, TLVs), see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.18.5-linux-x86_64.tar.gz` |
+| **SHA-256** | `f09b994b6b00d1e7f2d0156e5a0fb668efa187cbf3df48837fb6f0902a084232` |
+| **Built** | 2026-12-06, from gateway commit `3ccd6a5b` (tag `v0.18.5`) with control panel `v0.18.5.0`, see [the 0.18.5 notes](#0185-with-control-panel-01850) |
+| **Control panel** | 0.18.5.0, included at `panel/`, from commit `711a7cd` (tag `v0.18.5.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.18.4-linux-jvm.tar.gz`, SHA-256 `100f384b87199f3c2e3c0ff50d646cfb96398acdcfbdd115750e12e5dade6988`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.18.5-linux-jvm.tar.gz`, SHA-256 `cfcd5c3fcc097b0c60f5cc6b7cc212bb9df075e7f81420492d759189cfdc27bf`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.18.4-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.18.5-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.18.4-linux-jvm.tar.gz && cd fireflo-0.18.4-linux-jvm
+tar xzf fireflo-0.18.5-linux-jvm.tar.gz && cd fireflo-0.18.5-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.18.4-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.18.5-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.18.4-linux-x86_64.tar.gz
-cd fireflo-0.18.4-linux-x86_64
+tar xzf fireflo-0.18.5-linux-x86_64.tar.gz
+cd fireflo-0.18.5-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.18.4-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.18.5-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.18.4-linux-x86_64
+cd fireflo-0.18.5-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.18.3's tarballs (with control panel 0.18.3.0) are in this
+withdrawn and their tarballs removed from this tree. 0.18.4's tarballs (with control panel 0.18.4.0) are in this
+repository's history at commit `ed15d5b`. 0.18.3's tarballs (with control panel 0.18.3.0) are in this
 repository's history at commit `390968d`. 0.18.2's tarballs (with control panel 0.18.2.0) are in this
 repository's history at commit `ce95ff0`. 0.18.1's tarballs (with control panel 0.18.1.0) are in this
 repository's history at commit `c9dee7d`. 0.18.0's tarballs (with control panel 0.18.0.0) are in this
@@ -660,6 +661,55 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.18.5 with control panel 0.18.5.0
+
+**A platform (OMNI) can ask what one message was sent with: coding, length, flags and optional parameters (TLVs),
+whichever way the message came in, SMPP included. No database change: update from 0.18.4 with `fireflo-install
+update`, gateway first, then the control panel.** Rollback to 0.18.4 is the binary alone. Gateway `3ccd6a5b` (tag
+`v0.18.5`), control panel 0.18.5.0 (`711a7cd`, tag `v0.18.5.0`). 0.18.5 contains everything in 0.18.4.
+
+**At a glance**
+
+- Database: no change. Schema stays 1.136.0.
+- Settings: none new.
+- API: one new read on the platform GraphQL API, `messageAttributes(id, ref)`, and the capability
+  `message_attributes` in `platformStatus.capabilities`. Nothing existing changes; the record feed is the same.
+- Control panel: version only. 0.18.5.0 expects schema 1.136.0.
+
+**Added**
+
+- `messageAttributes(id, ref)` answers one message from its call record: `ingress` (how it came in), `parts`,
+  `coding` (data_coding), `esmClass`, `registeredDelivery`, `encoding` (how the text was counted: `gsm7`, `ucs2`,
+  `binary`), `chars`, `bytes`, `payload`, the TLVs as they arrived (`tlvsReceived`), as the message carried them
+  after the account's defaults and registrations (`tlvs`), and as the vendor was given them (`tlvsSent`), with what
+  went to the vendor (`codingSent`, `esmClassSent`, `bytesSent`, `operatorMessageId`, `routeRule`).
+  - The message text is not answered.
+  - Platform token only. It works without a licence, like the other platform reads.
+  - A message refused at the door has no call record and answers null. A message that is not under the caller's
+    `ref` answers `NOT_FOUND`.
+- OMNI 1.27.4 uses it: a row of Gateway traffic opens with these details.
+
+**What decides whether a TLV is there**
+
+- An SMPP listener keeps only the tags named in its `registered.tlvs.submit` (format `name_0xTAG`, comma
+  separated; scope: that listener) and discards the rest when the message arrives. A tag a customer sends that is
+  not registered is never recorded, so it cannot be shown.
+- A vendor is sent only the tags named in its own `registered.tlvs.submit` (scope: that vendor).
+
+**Not in this release**
+
+- The per-message state record still only records and compares (0.18.4 named 0.18.5 for letting it decide).
+- The record feed can still pass over records while storage is more than two minutes behind; OMNI 1.27.3 and
+  later find and fetch them by the hour.
+
+**Checked**
+
+- Full suite on the release commit: 3,018 + 535 + 12 tests, no failures. Native smoke check passed.
+- The Java build of the same code ran on a two-server test install against PostgreSQL: three SMPP messages (GSM,
+  Unicode, long) answered the right coding, length, receipt flag and flags; a registered TLV came back with its
+  value and unregistered tags did not; a message outside the caller's scope was refused.
+- Not done: the query's plan was not examined on a large call-record table.
 
 ### 0.18.4 with control panel 0.18.4.0
 
