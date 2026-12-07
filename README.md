@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.19.0, with control panel 0.19.0.0. **Schema 1.138.0**: from 0.18.5, 0.18.4, 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.5 is the binary alone. Every message now carries the network (MCC/MNC) of its destination, prices can follow the network, and a platform can keep routes of its own; a control panel read role not named `fireflo_ro` needs one `GRANT`, see [the 0.19.0 notes](#0190-with-control-panel-01900). From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **Version** | 0.19.0, with control panel 0.19.0.1 (the gateway is unchanged; the tarballs were re-cut with the newer panel, whose guided "Destination network" condition matches the network's MCC+MNC code instead of its name, see [the 0.19.0.1 notes](#0190-with-control-panel-01901)). **Schema 1.138.0**: from 0.18.5, 0.18.4, 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.5 is the binary alone. Every message now carries the network (MCC/MNC) of its destination, prices can follow the network, and a platform can keep routes of its own; a control panel read role not named `fireflo_ro` needs one `GRANT`, see [the 0.19.0 notes](#0190-with-control-panel-01900). From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
 | **File** | `fireflo-0.19.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `c53c8619f9be820b45b01777b09d4a537a3280a108785373d40ad0d06d60fa88` |
-| **Built** | 2026-12-08, from gateway commit `b9f0b1c3` (tag `v0.19.0`) with control panel `v0.19.0.0`, see [the 0.19.0 notes](#0190-with-control-panel-01900) |
-| **Control panel** | 0.19.0.0, included at `panel/`, from commit `29459ec` (tag `v0.19.0.0`) |
+| **SHA-256** | `6b70d9b04c661d0d0918e8f727520e4f688d7365fd79f795167191ee0619cd5f` |
+| **Built** | 2026-12-08, from gateway commit `b9f0b1c3` (tag `v0.19.0`) with control panel `v0.19.0.1`, see [the 0.19.0.1 notes](#0190-with-control-panel-01901) and [the 0.19.0 notes](#0190-with-control-panel-01900) |
+| **Control panel** | 0.19.0.1, included at `panel/`, from commit `035c5e4` (tag `v0.19.0.1`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.19.0-linux-jvm.tar.gz`, SHA-256 `f4657f232d0294bfc38e34ca06d94f8f0d99c2b22f55c1b6d3eb81f3b9be6ae9`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.19.0-linux-jvm.tar.gz`, SHA-256 `c6582924f497a0a12da164abc892d2f86fe977e6c3482782b3c871651b193768`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.18.5's tarballs (with control panel 0.18.5.0) are in this
+withdrawn and their tarballs removed from this tree. 0.19.0's first tarballs (with control panel 0.19.0.0) are in this
+repository's history at commit `5e27cb7`. 0.18.5's tarballs (with control panel 0.18.5.0) are in this
 repository's history at commit `1dd07ff`. 0.18.4's tarballs (with control panel 0.18.4.0) are in this
 repository's history at commit `ed15d5b`. 0.18.3's tarballs (with control panel 0.18.3.0) are in this
 repository's history at commit `390968d`. 0.18.2's tarballs (with control panel 0.18.2.0) are in this
@@ -662,6 +663,37 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.19.0 with control panel 0.19.0.1
+
+Same gateway (`b9f0b1c3`, tag `v0.19.0`, schema 1.138.0); the tarballs carry the newer control panel
+(`035c5e4`, tag `v0.19.0.1`). The gateway binary and the Java build are byte-for-byte those of the first 0.19.0
+tarballs. A gateway already on 0.19.0 needs nothing: `fireflo-panel-install update` brings an existing control
+panel to 0.19.0.1. From 0.18.5 or earlier, update as [the 0.19.0 notes](#0190-with-control-panel-01900) say,
+gateway first, then the control panel. No schema change, no configuration key, nothing to set.
+
+**What changes in control panel 0.19.0.1**
+
+- **The guided "Destination network" condition matches the network's MCC+MNC code, not its name.** A network is
+  identified by its MCC and MNC together; in 0.19.0.0 the guided condition matched the network's name. The
+  guided condition in a route rule, price rule or filter now takes the network's code (for example 40410) and
+  writes a condition on `mccmnc`: one network is matched exactly, several with "starts with any of". The code must
+  be five or six digits; a name or a wrong length is refused with the reason. Where the code is in the network
+  data, the network's name is shown beside it as a label only; the name is never what is matched.
+- **Conditions saved in 0.19.0.0 keep working and are not rewritten.** A stored condition on the network's name
+  still matches as before, reads "Destination network name is …" and opens in the condition editor. To move it
+  to the code, replace it with a guided "Destination network" condition, or change it there to `mccmnc` equals the
+  code.
+
+**Known limit**
+
+- Several networks in one guided condition use a "starts with any of" comparison, so a five-digit code also
+  matches a six-digit code that begins with it. One network on its own is matched exactly. Where that matters,
+  give each such network a rule of its own.
+
+**Checked**
+
+- Control panel type check and lint clean; control panel tests, no failures.
 
 ### 0.19.0 with control panel 0.19.0.0
 
@@ -730,7 +762,7 @@ control panel.** Rollback to 0.18.5 is the binary alone; 0.18.5 runs on schema 1
 
 - Configuration → Gateway → the Networks tab: the data in use, the countries it covers, a box to test a number, and Rebuild.
 - Messages: a Network column and filter, MCC/MNC and network on one message, and two export columns.
-- Rules: conditions on `mcc`, `mnc`, `mccmnc` and `network`, with a guided "Destination network" condition. In 0.19.0.0 the guided condition matches the network's name (for example "Airtel"); to match a network by its MCC+MNC code, which is the surer way, write the condition on `mccmnc` by hand.
+- Rules: conditions on `mcc`, `mnc`, `mccmnc` and `network`, with a guided "Destination network" condition. In 0.19.0.0 the guided condition matches the network's name (for example "Airtel"); to match a network by its MCC+MNC code, which is the surer way, write the condition on `mccmnc` by hand. Control panel 0.19.0.1 changes this: the guided condition matches the MCC+MNC code, see [the 0.19.0.1 notes](#0190-with-control-panel-01901).
 - Vendors: the TLV tag that carries the network.
 - Routing: routes set by the platform shown locked; "Recreate default routing" keeps the platform's rule in place.
 
