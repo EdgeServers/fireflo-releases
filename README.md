@@ -728,9 +728,9 @@ control panel.** Rollback to 0.18.5 is the binary alone; 0.18.5 runs on schema 1
 
 **Control panel 0.19.0.0**
 
-- Settings → Networks: the data in use, the countries it covers, a box to test a number, and Rebuild.
+- Configuration → Gateway → the Networks tab: the data in use, the countries it covers, a box to test a number, and Rebuild.
 - Messages: a Network column and filter, MCC/MNC and network on one message, and two export columns.
-- Rules: conditions on `mcc`, `mnc`, `mccmnc` and `network`, with a guided "Destination network" condition.
+- Rules: conditions on `mcc`, `mnc`, `mccmnc` and `network`, with a guided "Destination network" condition. In 0.19.0.0 the guided condition matches the network's name (for example "Airtel"); to match a network by its MCC+MNC code, which is the surer way, write the condition on `mccmnc` by hand.
 - Vendors: the TLV tag that carries the network.
 - Routing: routes set by the platform shown locked; "Recreate default routing" keeps the platform's rule in place.
 
