@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.18.5, with control panel 0.18.5.0. **Schema 1.136.0, unchanged from 0.18.4**: from 0.18.4 update with `fireflo-install update` (no `--migrate`); from 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.4 is the binary alone. One addition: a platform can ask what one message was sent with (coding, flags, TLVs), see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.18.5-linux-x86_64.tar.gz` |
-| **SHA-256** | `f09b994b6b00d1e7f2d0156e5a0fb668efa187cbf3df48837fb6f0902a084232` |
-| **Built** | 2026-12-06, from gateway commit `3ccd6a5b` (tag `v0.18.5`) with control panel `v0.18.5.0`, see [the 0.18.5 notes](#0185-with-control-panel-01850) |
-| **Control panel** | 0.18.5.0, included at `panel/`, from commit `711a7cd` (tag `v0.18.5.0`) |
+| **Version** | 0.19.0, with control panel 0.19.0.0. **Schema 1.138.0**: from 0.18.5, 0.18.4, 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.5 is the binary alone. Every message now carries the network (MCC/MNC) of its destination, prices can follow the network, and a platform can keep routes of its own; a control panel read role not named `fireflo_ro` needs one `GRANT`, see [the 0.19.0 notes](#0190-with-control-panel-01900). From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.19.0-linux-x86_64.tar.gz` |
+| **SHA-256** | `c53c8619f9be820b45b01777b09d4a537a3280a108785373d40ad0d06d60fa88` |
+| **Built** | 2026-12-08, from gateway commit `b9f0b1c3` (tag `v0.19.0`) with control panel `v0.19.0.0`, see [the 0.19.0 notes](#0190-with-control-panel-01900) |
+| **Control panel** | 0.19.0.0, included at `panel/`, from commit `29459ec` (tag `v0.19.0.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.18.5-linux-jvm.tar.gz`, SHA-256 `cfcd5c3fcc097b0c60f5cc6b7cc212bb9df075e7f81420492d759189cfdc27bf`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.19.0-linux-jvm.tar.gz`, SHA-256 `f4657f232d0294bfc38e34ca06d94f8f0d99c2b22f55c1b6d3eb81f3b9be6ae9`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.18.5-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.19.0-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.18.5-linux-jvm.tar.gz && cd fireflo-0.18.5-linux-jvm
+tar xzf fireflo-0.19.0-linux-jvm.tar.gz && cd fireflo-0.19.0-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.18.5-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.19.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.18.5-linux-x86_64.tar.gz
-cd fireflo-0.18.5-linux-x86_64
+tar xzf fireflo-0.19.0-linux-x86_64.tar.gz
+cd fireflo-0.19.0-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.18.5-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.19.0-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.18.5-linux-x86_64
+cd fireflo-0.19.0-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.18.4's tarballs (with control panel 0.18.4.0) are in this
+withdrawn and their tarballs removed from this tree. 0.18.5's tarballs (with control panel 0.18.5.0) are in this
+repository's history at commit `1dd07ff`. 0.18.4's tarballs (with control panel 0.18.4.0) are in this
 repository's history at commit `ed15d5b`. 0.18.3's tarballs (with control panel 0.18.3.0) are in this
 repository's history at commit `390968d`. 0.18.2's tarballs (with control panel 0.18.2.0) are in this
 repository's history at commit `ce95ff0`. 0.18.1's tarballs (with control panel 0.18.1.0) are in this
@@ -661,6 +662,104 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.19.0 with control panel 0.19.0.0
+
+**Every message now carries the network of the number it goes to (its MCC and MNC), so routes, prices and vendor
+costs can follow the network. A platform (OMNI) can price a customer by network and keep routes of its own beside
+the operator's. Schema 1.138.0: update from 0.18.5 with `fireflo-install update --migrate`, gateway first, then the
+control panel.** Rollback to 0.18.5 is the binary alone; 0.18.5 runs on schema 1.138.0. Gateway `b9f0b1c3` (tag
+`v0.19.0`), control panel 0.19.0.0 (`29459ec`, tag `v0.19.0.0`). 0.19.0 contains everything in 0.18.5.
+
+**At a glance**
+
+- Database: two migrations. 1.137.0 adds three tables for the network data (`network_operator`, `network_prefix`,
+  `network_data_version`), two columns on the call records (`dest_mccmnc`, `dest_network`) and four rows in the
+  settings catalogue. 1.138.0 adds one column, `managed_by`, to route tables and route rules. No existing table is
+  rewritten; each takes seconds.
+- Settings, all optional, applied without a restart:
+  - `smsg.network.lookup.enabled`. Scope: the whole gateway. Default on. Off: nothing is looked up, the network
+    fields stay empty and a rule on them never matches.
+  - `smsg.network.data.path`. Scope: the whole gateway. Default `share/network-data.zip`. The data file a first
+    start loads, and the one a gateway without a database reads.
+  - `smsg.network.national.numbers`. Scope: the whole gateway. Default empty. Which numbers written without a
+    country code belong to which country, as `countryCode:length` pairs: `91:10` reads every ten-digit number as an
+    Indian one. Empty: only international numbers are looked up.
+  - `network.tlv.submit` on a vendor. Scope: that vendor. Default empty. The TLV tag that carries the MCC+MNC to that
+    vendor; empty sends none.
+- Command line: `fireflo network status`, `fireflo network rebuild`, `fireflo network lookup NUMBER`.
+- API: operator GraphQL `networkData`, `networkLookup`, `rebuildNetworkData`; health section `network_lookup`. On
+  the platform API, new reads and writes for prices by network and platform routes (below), and the network on
+  `messageAttributes` and the record feed. New capabilities: `message_network`, `tariff_network`, `platform_routes`.
+- Release tarball: a new file, `share/network-data.zip`, the network data. `fireflo-install` puts it in place on
+  install and on every update.
+- Control panel: 0.19.0.0 expects schema 1.138.0.
+
+**New: the network of the destination number**
+
+- For every message, the gateway finds the network the destination's number range was issued to: country code,
+  then the longest matching range, then the network and its MCC+MNC. It fills four message fields, `mcc`, `mnc`,
+  `mccmnc` and `network`, as the message arrives and before it is priced. Route rules, price rules and vendor cost
+  rules can use them as conditions.
+- The data ships with the release. The first start of 0.19.0 loads it into the database in a few seconds; each
+  gateway node then keeps a country in memory from the first message sent there. `fireflo network rebuild` loads a
+  newer data file.
+- A message is never refused or slowed because its network is not known: the fields stay empty.
+- Call records: `dest_mccmnc` and `dest_network` are filled, and `mcc` and `mnc` now hold the real codes. Messages
+  sent before 0.19.0 have no network.
+- A vendor can be given the MCC+MNC as a TLV (`network.tlv.submit`).
+
+**New: prices by network**
+
+- A price rule in a platform tariff can name one network by its MCC+MNC instead of number ranges. A network price is
+  tried before every other rule of the same scope, so it wins over the country price.
+
+**New: routes a platform owns**
+
+- A platform can keep its own routes on the gateway without touching anything the operator made. They live in one
+  routing table named `platform`, reached by one rule in the entry table that takes outgoing messages only. A message
+  that matches nothing there carries on with the operator's rules.
+- Before saving, the platform can check a proposed set: what would change, what an existing rule already does, what
+  overlaps and what would be removed. Nothing is written while a fault remains or a removal is unconfirmed, and only
+  what differs is written. A line an existing rule already handles is not added.
+- The platform can also ask how one number would be routed and priced now.
+- In the control panel these routes show as "Set by the platform" and cannot be edited, switched off, moved or
+  deleted there. A new table cannot be named `platform`.
+
+**Control panel 0.19.0.0**
+
+- Settings → Networks: the data in use, the countries it covers, a box to test a number, and Rebuild.
+- Messages: a Network column and filter, MCC/MNC and network on one message, and two export columns.
+- Rules: conditions on `mcc`, `mnc`, `mccmnc` and `network`, with a guided "Destination network" condition.
+- Vendors: the TLV tag that carries the network.
+- Routing: routes set by the platform shown locked; "Recreate default routing" keeps the platform's rule in place.
+
+**Known limits**
+
+- The network is the one the number range was first issued to. A number moved to another network (ported) shows its
+  first network.
+- No data for the US and Canada mainland ranges: those messages carry no network.
+- India has one code per operator, not one per circle.
+- The check before saving platform routes uses sample numbers. It cannot see rules that depend on the sender, the
+  login or the account.
+
+**Checked**
+
+- Full suite on the release commit, no failures. Control panel tests, no failures. Native smoke check passed.
+- The network lookup, prices by network and platform routes were tried end to end on a test install against
+  PostgreSQL before the release, with fixes made from what that found.
+
+**Updating.** `fireflo-install update --migrate`, gateway first, then the control panel (see "Updating" in this
+README). The control panel's Networks page reads the three new tables through its read-only reporting role. Where
+that role is named `fireflo_ro`, the migration grants it; an install that chose another name runs, as the owner of
+the tables:
+
+```
+GRANT SELECT ON network_operator, network_prefix, network_data_version TO <the panel's read role>;
+```
+
+After the update, `fireflo network status` should name the data in use, and `fireflo network lookup` with one of
+your own numbers should answer its network.
 
 ### 0.18.5 with control panel 0.18.5.0
 
