@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.19.0, with control panel 0.19.0.1 (the gateway is unchanged; the tarballs were re-cut with the newer panel, whose guided "Destination network" condition matches the network's MCC+MNC code instead of its name, see [the 0.19.0.1 notes](#0190-with-control-panel-01901)). **Schema 1.138.0**: from 0.18.5, 0.18.4, 0.18.3, 0.18.2, 0.18.1, 0.18.0, 0.17.3 or 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.18.5 is the binary alone. Every message now carries the network (MCC/MNC) of its destination, prices can follow the network, and a platform can keep routes of its own; a control panel read role not named `fireflo_ro` needs one `GRANT`, see [the 0.19.0 notes](#0190-with-control-panel-01900). From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.19.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `6b70d9b04c661d0d0918e8f727520e4f688d7365fd79f795167191ee0619cd5f` |
-| **Built** | 2026-12-08, from gateway commit `b9f0b1c3` (tag `v0.19.0`) with control panel `v0.19.0.1`, see [the 0.19.0.1 notes](#0190-with-control-panel-01901) and [the 0.19.0 notes](#0190-with-control-panel-01900) |
-| **Control panel** | 0.19.0.1, included at `panel/`, from commit `035c5e4` (tag `v0.19.0.1`) |
+| **Version** | 0.19.1, with control panel 0.19.1.0. **Schema 1.140.0**: from 0.19.0 or any release back to 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.19.0 is the binary alone. A refused message now shows every vendor that was asked and every submit that was made; a vendor's retryable refusal goes to another vendor of the same route group before it is retried in place; every vendor-refused message gets its failure receipt and final record; and a vendor's waiting count no longer reads up to twice the truth on Kafka. **Read [the 0.19.1 notes](#0191-with-control-panel-01910) before updating**: two of these change how a running gateway behaves. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.19.1-linux-x86_64.tar.gz` |
+| **SHA-256** | `e471642be39a6969db6a64a1edd2853aacf89ad18f1b5d89ab7a6a9a24323c6e` |
+| **Built** | 2026-12-09, from gateway commit `825d813a` (tag `v0.19.1`) with control panel `v0.19.1.0`, see [the 0.19.1 notes](#0191-with-control-panel-01910) |
+| **Control panel** | 0.19.1.0, included at `panel/`, from commit `6046c8d` (tag `v0.19.1.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.19.0-linux-jvm.tar.gz`, SHA-256 `c6582924f497a0a12da164abc892d2f86fe977e6c3482782b3c871651b193768`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.19.1-linux-jvm.tar.gz`, SHA-256 `cdc54266b75790373e04b113a22d531a21c2d667d608b0120d7733552d40b276`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.19.0-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.19.1-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.19.0-linux-jvm.tar.gz && cd fireflo-0.19.0-linux-jvm
+tar xzf fireflo-0.19.1-linux-jvm.tar.gz && cd fireflo-0.19.1-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.19.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.19.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.19.0-linux-x86_64.tar.gz
-cd fireflo-0.19.0-linux-x86_64
+tar xzf fireflo-0.19.1-linux-x86_64.tar.gz
+cd fireflo-0.19.1-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.19.0-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.19.1-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.19.0-linux-x86_64
+cd fireflo-0.19.1-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.19.0's first tarballs (with control panel 0.19.0.0) are in this
+withdrawn and their tarballs removed from this tree. 0.19.0's last tarballs (with control panel 0.19.0.1) are in this
+repository's history at commit `605b0a7`. 0.19.0's first tarballs (with control panel 0.19.0.0) are in this
 repository's history at commit `5e27cb7`. 0.18.5's tarballs (with control panel 0.18.5.0) are in this
 repository's history at commit `1dd07ff`. 0.18.4's tarballs (with control panel 0.18.4.0) are in this
 repository's history at commit `ed15d5b`. 0.18.3's tarballs (with control panel 0.18.3.0) are in this
@@ -663,6 +664,94 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.19.1 with control panel 0.19.1.0
+
+**Why a message was refused is now on its record: every vendor that was asked, and every submit that was made. A
+vendor's retryable refusal goes to another vendor of the same route group. Every vendor-refused message gets its
+failure receipt and final record. Schema 1.140.0: update from 0.19.0 with `fireflo-install update --migrate`,
+gateway first, then the control panel.** Rollback to 0.19.0 is the binary alone; 0.19.0 runs on schema 1.140.0.
+Gateway `825d813a` (tag `v0.19.1`), control panel 0.19.1.0 (`6046c8d`, tag `v0.19.1.0`). 0.19.1 contains everything
+in 0.19.0.
+
+**Read before updating: two things behave differently after the update**
+
+- **A retryable refusal moves to another vendor.** When a vendor answers a retryable status (by default `0x14`,
+  queue full, and `0x58`, throttled) for a single-part message, the message now goes to another usable vendor of
+  the same route group, each vendor once, and only then is retried on the same vendor. Until 0.19.0 it was retried
+  on the same vendor only. To keep the old behaviour for one vendor, switch off **Retry on another vendor of the
+  group** on that vendor (`retry.other.vendor=false`); to keep it everywhere, set
+  `outSms.default.retry.other.vendor=false`.
+- **On Kafka, a backlog limit now means the number you set.** A vendor's waiting count read up to twice the real
+  number of messages, so `smsg.vendor.backlog.max` and a vendor's own limit refused at about half the figure set.
+  The count is now right, so a vendor holds up to its full limit before submits are refused. If a limit was chosen
+  by trial against the old figure, halve it to keep the same behaviour.
+
+**At a glance**
+
+- Database: two migrations, each takes seconds. 1.139.0 adds one column, `vendors_checked` (jsonb), to the refused
+  records and their archive. 1.140.0 adds one row to the settings catalogue (`retry.other.vendor`) and corrects
+  the catalogue's stated default of `maxRetries` from 1 to 3. No existing table is rewritten.
+- Settings, both optional, applied without a restart:
+  - `retry.other.vendor` on a vendor. Scope: that vendor. Default `true`. On: a retryable refusal of a single-part
+    message goes to another vendor of the route group first. Off: it is retried on this vendor only.
+  - `outSms.default.retry.other.vendor`. Scope: the whole gateway. Default `true`. The value for every vendor that
+    does not set its own.
+  - `maxRetries` on a vendor (attempts per message on that vendor) is unchanged in behaviour: the gateway has
+    always used 3 when none is set. Only the default shown in the catalogue and the control panel changes.
+- Release tarball: a new file, `scripts/fireflo-diagnose`. Read-only: it reports what the log, the call records and
+  the machine say about a time window, for the whole gateway, one vendor, one server port or one number.
+- API and capabilities: no change.
+- Control panel: 0.19.1.0 expects schema 1.140.0.
+
+**New: every vendor a refusal asked**
+
+- A submit refused because no vendor could take it (`vendorBacklog`, `vendorUnavailable`) used to name one vendor
+  in its detail. With a route group of several vendors that read as one vendor's fault when all of them were over
+  their limit. The detail now names none ("No vendor for this destination could take it: 6 checked, all over their
+  backlog limit; try again later"), and the refused record lists each vendor that was asked with its reason, state,
+  waiting count, limit, oldest waiting age and bind. Up to 16 vendors are listed, with counts over all of them.
+- The answer the client receives is unchanged: the same status codes as before.
+
+**New: a refusal goes round its route group**
+
+- See "Read before updating" above. A message is offered to each vendor of the group at most once, then retried
+  in place up to `maxRetries`. The final refusal says how far it went: "Refused by 3 vendors (5 submits); the last,
+  X, answered 0x00000014".
+- Not covered: least-cost tables, long (multi-part) messages, whose parts stay with their vendor, and copy-route
+  copies.
+- Part 1 of a long message refused with a status set to re-route now fails, with a refund and a failure receipt,
+  instead of being routed again: its other parts had already gone to the first vendor.
+
+**Fixed**
+
+- **Vendor-refused messages with no failure receipt and no final record.** When a vendor refused several messages
+  close together, some of them were refunded and listed as refused but sent no failure receipt to the customer and
+  had no final record; the log named them under `dlr.receipt.unknown` with reasons `duplicate` or `not-recorded`.
+  Every vendor-refused message now gets both. Present in every earlier release.
+- **What the customer was told, on a vendor-refused record.** It said "told at submit" for a message the customer
+  had been told was accepted. It now says what is owed: a failure receipt was queued (`queued`, a new value), the
+  customer did not ask for one, or the send named nowhere to post it.
+- **A vendor's waiting count on Kafka**: see "Read before updating" above. The age limit was never affected.
+- **A round-robin route group favoured the vendor that was refusing.** A message moved on from a refusing vendor
+  used up the other vendors' turns, so new messages landed on the refusing vendor far more often than its share.
+  Moved messages now keep their own place in the rotation.
+
+**Control panel 0.19.1.0**
+
+- **Refused: a side panel for each row.** Click a row (or press Enter) to see why it was refused, every vendor
+  that was checked with its waiting count against its limit, every submit that was made to a vendor before the
+  message was given up, what the customer was told, the message and where it came in. Arrows in the header and
+  the up and down keys move through the rows.
+- A **Vendors checked** column, also in the CSV.
+- "Receipt queued" for a vendor-refused message whose customer asked for failure receipts.
+- Vendors: the switch **Retry on another vendor of the group**, and **Attempts per message** now shows the
+  default the gateway really uses, 3.
+
+**Checked before release**
+
+- Gateway test suite: no failures. Native binary smoke check: every check passed.
+- Control panel type check and lint clean; control panel tests, no failures.
 
 ### 0.19.0 with control panel 0.19.0.1
 
