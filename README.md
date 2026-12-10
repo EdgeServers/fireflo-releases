@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.19.1, with control panel 0.19.1.0. **Schema 1.140.0**: from 0.19.0 or any release back to 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.19.0 is the binary alone. A refused message now shows every vendor that was asked and every submit that was made; a vendor's retryable refusal goes to another vendor of the same route group before it is retried in place; every vendor-refused message gets its failure receipt and final record; and a vendor's waiting count no longer reads up to twice the truth on Kafka. **Read [the 0.19.1 notes](#0191-with-control-panel-01910) before updating**: two of these change how a running gateway behaves. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.19.1-linux-x86_64.tar.gz` |
-| **SHA-256** | `e471642be39a6969db6a64a1edd2853aacf89ad18f1b5d89ab7a6a9a24323c6e` |
-| **Built** | 2026-12-09, from gateway commit `825d813a` (tag `v0.19.1`) with control panel `v0.19.1.0`, see [the 0.19.1 notes](#0191-with-control-panel-01910) |
-| **Control panel** | 0.19.1.0, included at `panel/`, from commit `6046c8d` (tag `v0.19.1.0`) |
+| **Version** | 0.19.2, with control panel 0.19.2.0. **Schema 1.141.0**: from 0.19.1 or any release back to 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.19.1 is the binary alone. A vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **Read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.19.2-linux-x86_64.tar.gz` |
+| **SHA-256** | `8bebc08f9322bbb7791a59e7c37265e7f959272c86783c473ab9127504190482` |
+| **Built** | 2026-12-10, from gateway commit `55abfb7f` (tag `v0.19.2`) with control panel `v0.19.2.0`, see [the 0.19.2 notes](#0192-with-control-panel-01920) |
+| **Control panel** | 0.19.2.0, included at `panel/`, from commit `789f5cd` (tag `v0.19.2.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.19.1-linux-jvm.tar.gz`, SHA-256 `cdc54266b75790373e04b113a22d531a21c2d667d608b0120d7733552d40b276`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.19.2-linux-jvm.tar.gz`, SHA-256 `7e9c3dcd683449266f40be33e95336c07963a29b54be2b090a0682144f8fd377`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.19.1-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.19.2-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.19.1-linux-jvm.tar.gz && cd fireflo-0.19.1-linux-jvm
+tar xzf fireflo-0.19.2-linux-jvm.tar.gz && cd fireflo-0.19.2-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.19.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.19.2-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.19.1-linux-x86_64.tar.gz
-cd fireflo-0.19.1-linux-x86_64
+tar xzf fireflo-0.19.2-linux-x86_64.tar.gz
+cd fireflo-0.19.2-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.19.1-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.19.2-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.19.1-linux-x86_64
+cd fireflo-0.19.2-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -664,6 +664,184 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.19.2 with control panel 0.19.2.0
+
+A vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions. Each bind
+now keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one
+late keep-alive, a message the vendor accepted late is not submitted again, and an unanswered submit can go to
+another vendor of its route group. The vendor reads "Answering slowly" with its real answer rate instead of "OK".
+
+**Schema 1.141.0** (`V1.141.0__adaptive_window_keys.sql`). Update **with** `--migrate` from 0.19.1; control panel
+0.19.2.0 pairs with it (it expects schema 1.141.0). Update the gateway first, then the control panel. Rollback to
+0.19.1 is the binary alone; 0.19.1 runs on schema 1.141.0. Gateway `55abfb7f` (tag `v0.19.2`), control panel
+0.19.2.0 (`789f5cd`, tag `v0.19.2.0`). 0.19.2 contains everything in 0.19.1.
+
+#### Read before updating
+
+- **The adaptive window is on by default.** A vendor whose answers get slow is sent fewer messages at once
+  (`window.adaptive`, below). Messages it cannot take yet wait in the gateway's queue instead of at the vendor.
+  A quick vendor is not affected. To keep 0.19.1's behaviour for a vendor, set `window.adaptive=false` on it.
+- **A busy slow session is no longer dropped for one late keep-alive.** An unanswered `enquire_link` now drops a
+  session only when nothing at all (an answer, a receipt, a request) arrived on it after the keep-alive was sent.
+  A session that is really dead is dropped as before; a slow one is kept, so sessions are dropped later than in
+  0.19.1. `enquire.link.consecutiveErrors` and `enquire.link.noTrafficOnly` keep their defaults and meaning.
+- **An unanswered single-part submit may move to another vendor of its route group.** Before, it was retried on
+  the same vendor until its tries were spent. This also happens when a vendor is stopped or restarted while
+  submits are in flight on it. It follows the existing `retry.other.vendor` switch (per vendor, on by default);
+  `retry.other.vendor=false` keeps 0.19.1's behaviour. The outcome of an unanswered submit is unknown, so a
+  retry — on any vendor — can still duplicate.
+- **Long messages are not protected against a resend after a late acceptance.** The new protection covers
+  single-part messages only; the parts of a long message stay with their vendor and remain at-least-once, as
+  before. A retry already on the wire when the late answer arrives also still duplicates.
+
+#### What changes
+
+**Send no more than the vendor answers in time (adaptive window).** Each bind measures how long the vendor takes
+to answer a submit, over five-second periods. When the slowest answers (95th percentile) take more than half of
+`request.tout`, or a submit expired, the bind keeps fewer submits unanswered (down to 70% each period, never below
+`window.min`); when they take less than a quarter, it goes back up one step at a time (`windowSize` ÷ 20), never
+above `windowSize`. The log says `smpp.window.shrunk` (WARN) when a vendor first runs below `windowSize` and
+`smpp.window.restored` (INFO) when it is back, at most once a minute each. Throughput is still the vendor's: a
+slow vendor takes the same messages a second, with fewer of them waiting long enough at the vendor to expire.
+
+**A slow session is not a dead session.** See "Read before updating". Also: a dropped session's replacement bind
+waits until the old connection has closed, and a bind refused "already in bound state" (`0x00000005`) ends that
+round of binds and backs off (doubling wait, as for a vendor that is down) instead of retrying at once; logged
+`smpp.bind.already.bound`, counted in `fireflo_smpp_bind_already_bound_total`.
+
+**A message the vendor accepted late is not sent again (Kafka mode as well).** A late "accepted" already cancelled
+a retry held in memory; in Kafka mode the retry is read back from the vendor's queue as a new object and went out
+again. Each late-accepted single-part message is now remembered on the node (30 minutes, at most 50,000) and a
+retry of it is settled as sent instead of submitted: no second record, no refund, no second receipt. Logged
+`message.submit.resend.skipped`, counted in `fireflo_smpp_submit_resend_skipped_total`. Money is unchanged: the
+message is priced once.
+
+**An unanswered submit moves to another vendor of the group.** See "Read before updating". Each member of the
+group gets it once, then it is retried on the vendor that has it, up to `maxRetries`. The final refusal reads
+"… did not answer 0x000000FE". A late acceptance by the first vendor stops the moved copy if it has not been
+submitted yet.
+
+**Say when the vendor is the limit.**
+- Health gives each vendor `window_effective`, `answer_ms_p95`, `answer_rate` and `answer_state` (`ok` or `slow`:
+  bound, and either the adaptive window is below what the binds were given or the 95th-percentile answer is over
+  half of `request.tout`). The vendor backlog's states (ok, throttling, refusing) are unchanged.
+- The control panel shows "Answering slowly" on the vendor's card, its own page and the Health page, with one
+  line of figures — e.g. "56/s of 1,000 configured · answers in 14 s · window 210 of 700" — and an explanation of
+  each figure behind the info button. `fireflo verify` notes a slow vendor; it never fails an update for it.
+- Health's `starting` lists the enabled vendors that are being started and are not running yet; the control panel
+  says "Starting" for them instead of "Not loaded".
+- New health warning `vendor-unrouted`: a vendor that is bound but that no enabled rule targets and that is in no
+  enabled route group. The control panel shows it in the Status page's "Routing" card.
+
+**Restart of a vendor whose provider does not answer.** Restart does not leave a vendor stopped. A vendor whose
+provider accepts the connection but does not answer the bind is out of the gateway's live list while each of its
+binds waits for an answer (`request.tout`, 30 s by default), one after another: two binds, about a minute. It
+comes back by itself; `fireflo reload` is not needed. Changed:
+- In Kafka mode each vendor now starts on its own thread. A start used to run on the thread that renews every
+  vendor's lease, so while one vendor waited on its binds no other vendor could start and no lease was renewed.
+- While a vendor's start is under way, Test bind, the sessions list and a second Restart answer
+  `WORKER_RESTARTING` ("smppclient.NAME is restarting; try again in a moment") instead of "No such worker".
+  Disable is never refused.
+- The control panel shows the gateway's own sentence for a "not found" answer that carries one; the text about
+  `smsg.ops.admin.token` and the ops allow-list appears only for the gateway's bare refusal.
+
+**The journal keeps the gateway's lines.** The installer now gives the gateway's service unit its own journal rate
+limit (`LogRateLimitIntervalSec=30s`, `LogRateLimitBurst=600000`, about 20,000 lines a second). journald's default
+(10,000 lines per 30 s per service) dropped about 990,000 lines of a busy gateway in three hours. The server-wide
+journald settings are not touched, and journald's size caps still bound the disk. Change it with
+`FIREFLO_JOURNAL_RATE_INTERVAL` / `FIREFLO_JOURNAL_RATE_BURST` in the environment of the installer run (an interval
+of `0` removes the limit for this service alone). `fireflo-install update` applies it; check with
+`systemctl show fireflo-<tenant> -p LogRateLimitIntervalUSec -p LogRateLimitBurst`.
+
+**`fireflo-diagnose`** finds the gateway's command-line tool by itself, stops at once in one line when it cannot
+read what it needs ("… run it with sudo"), and names sessions the gateway closed because a keep-alive went
+unanswered, pointing at `enquire.link.noTrafficOnly` and `enquire.link.consecutiveErrors`.
+
+**Receipt replay search.** The search for the closed message of a receipt read back after a restart now runs only
+when the gRPC receipt feed is in use (port configured, feed on, a login using it), no longer for any receipt more
+than 30 s old (only one taken before this gateway started, or before this node got its share in Kafka mode), and
+is bounded at 3 seconds (was the database pool's 30). A search cut short is logged
+`dlr.replay.lookup.failed … (bounded at 3 s)` and the receipt is settled as before. Not changed: the search still
+reads the receipt's three days of `dlr_message` partitions; making it an index lookup needs a migration and is not
+in this release.
+
+#### Settings
+
+| Key | Scope | Default | What it does |
+| :--- | :--- | :--- | :--- |
+| `window.adaptive` (new) | one vendor; every vendor as `outSms.default.window.adaptive` | `true` | Each bind lowers the number of submits it keeps unanswered while the vendor answers slowly, and raises it again when answers are quick. Off: always `windowSize`, as in 0.19.1. Applied without a restart. |
+| `window.min` (new) | one vendor, per bind | `10` | The fewest submits a bind keeps unanswered while lowered. At least 1; never above `windowSize`. Applied without a restart. |
+| `windowSize` | one vendor, per bind | `100` | The most submits a bind keeps unanswered; the adaptive window's ceiling. Unchanged. |
+| `request.tout` | one vendor | `30000` ms | How long a submit or keep-alive waits for its answer. The adaptive rule reads its answer times against it. Unchanged. |
+| `retry.other.vendor` | one vendor (default for all: `outSms.default.retry.other.vendor`) | `true` | Now also covers an unanswered single-part submit. Off: retried on the same vendor, as in 0.19.1. |
+| `enquire.link.consecutiveErrors` | one vendor | `1` | Keep-alives in a row that may go unanswered before the session is dropped; from 0.19.2 one counts only when nothing else arrived on the session meanwhile. |
+| `enquire.link.noTrafficOnly` | one vendor | `false` | `true`: keep-alives only on a session with no other traffic. Unchanged. |
+| `tps` | one vendor, all its binds | none | The most submits a second sent to the vendor. A ceiling: a slow vendor is sent at its own answer rate. Unchanged. |
+| `FIREFLO_JOURNAL_RATE_INTERVAL`, `FIREFLO_JOURNAL_RATE_BURST` (new) | the installer run's environment (not `fireflo.env`) | `30s`, `600000` | The gateway unit's own journal rate limit. |
+
+#### Database
+
+One migration, `V1.141.0__adaptive_window_keys.sql`. It only registers the two new setting names in the settings
+registry (`app_config_key`, scope `worker`, editable): `window.adaptive` (boolean, default `true`) and
+`window.min` (number, default `10`), each with its label, so the control panel offers them in the vendor's Binds
+section instead of under "Other settings". No table, no column, no index, and no stored value is written; a row
+already present is updated in place, so running it twice is harmless.
+
+**Rollback:** the binary alone. 0.19.1 runs on schema 1.141.0 (it reads neither key). Control panel 0.19.1.0
+against schema 1.141.0 shows "the database schema is newer than this panel expects"; that notice is harmless.
+
+#### Checked before release
+
+- **Gateway suite**, from a clean build, offline: network 13, core 3,177 (11 skipped), restapi 561 (1 skipped) and
+  its 149 integration tests, app 14 — no failures, no errors. The gRPC contract snapshot, which had missed the two
+  record fields added in 0.19.0 (`mccmnc`, `network`), is regenerated and its check passes.
+- **Native build:** built, and its smoke test passed (start, operator commands, gRPC login and send).
+- **Control panel:** type check and lint clean; 2,122 tests, no failures.
+- **Slow vendor on a test server** (Kafka mode, one node). Two test vendors in one round-robin route group, two
+  binds each, pointing at a test SMSC that accepts every submit but answers only 5 a second per session, answers
+  keep-alives in the same queue (as slowly), and sends a delivery receipt for each accepted message; it counts
+  every submit it receives, so duplicates are counted at the vendor. `request.tout` was 10 s on the test vendors
+  (instead of 30 s) to keep the runs short. Load: 16,200 single-part messages, each with a unique text, at 60 a
+  second for 270 s — three times what the two vendors answer (20 a second together). Same load, same SMSC, fresh
+  queue each run.
+
+| | 0.19.1, defaults | 0.19.1, `windowSize` 30, `enquire.link.noTrafficOnly=true`, `enquire.link.consecutiveErrors=3` | 0.19.2, defaults |
+| :--- | ---: | ---: | ---: |
+| Accepted by the gateway | 16,097 | 16,099 | 16,200 |
+| Refused at the door | 103 | 101 | 0 |
+| Messages at the vendor (unique) | 16,094 | 16,099 | 16,200 |
+| Submits the vendor received | 37,530 | 16,147 | 16,202 |
+| **Duplicates at the vendor** (extra submits) | **21,436** | 48 | **2** |
+| Messages the vendor received more than once | 12,112 (up to 5 times) | 48 | 2 |
+| **Sessions dropped by the gateway** (failed keep-alives) | **76** (76 rebinds) | 0 | **0** |
+| Submits unanswered within `request.tout` | 29,031 | 48 | 319 |
+| Late "accepted" answers | 16,130 | 46 | 319 |
+| Sent again / resend skipped after a late acceptance | 5,293 / — | 46 / — | 2 / 236 |
+| Failed for good (tries spent) | 1,317 | 0 | 0 |
+| Delivered (final record) | 14,631 | 16,097 | 16,200 |
+| Queue drained after the load stopped | 23 min 08 s | 9 min 31 s | 9 min 12 s |
+| One priced record per message | no (594 priced twice or three times, 164 not at all) | yes | yes |
+| Charges = messages × price | no | yes (16,099 × price) | yes (16,200 × price) |
+| Refunded although a vendor accepted a copy | 948 messages | 0 | 0 |
+
+  On 0.19.2 the adaptive window lowered each bind from 100 to 15 within the first minute (`smpp.window.shrunk`
+  12 s in, answers at 7.2 s for the 95th percentile); for the rest of the run the vendors read `answer_state:
+  slow` with `window_effective` 30 of 200, `answer_ms_p95` about 3.2 s and `answer_rate` about 10 a second each,
+  against a `tps` of 1,000. The 319 unanswered submits all fell in the seconds before the window came down; 236 of
+  their retries were settled as sent instead of submitted again, 2 went out twice. Throughput was the SMSC's in
+  all three runs (about 20 a second).
+- **A vendor whose SMSC stops answering mid-run (0.19.2).** The vendor's sessions were dropped and it stayed
+  unbound while the SMSC answered nothing; new messages went to the other member of the group. Messages already
+  queued for the silent vendor waited for it (Kafka mode keeps them on its queue) and were sent once it was
+  answering again. Every message was priced once and the charges equalled messages × price. The test server
+  restarted itself during this run's drain (not traced to the gateway), so its vendor-side counts are incomplete.
+- **Restart of a vendor whose SMSC does not answer binds (0.19.2):** the vendor was listed under `starting` for
+  24 s (two binds at a 10 s `request.tout`), then rejoined the workers unbound; nothing else was needed.
+- **The migration** applied on the test database in one step; the released 0.19.1 gateway then ran on schema
+  1.141.0 with both vendors bound.
+- **Not yet checked:** the control panel's "Answering slowly" and "Starting" on screen (checked through the health
+  answer only); the idle-vendor correction to "Answering slowly" (tested in the suite, not on the test server).
 
 ### 0.19.1 with control panel 0.19.1.0
 
