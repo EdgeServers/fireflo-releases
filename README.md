@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.19.3, with control panel 0.19.3.0. **Schema 1.141.0**: from 0.19.2 update with `fireflo-install update` (no migration), gateway first, then the control panel; from 0.19.1 or any release back to 0.17.2 update with `fireflo-install update --migrate`; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.19.2 is the binary alone. 0.19.3 corrects the update's own check, which said "no vendor is configured" while the vendors were still starting (see [the 0.19.3 notes](#0193-with-control-panel-01930)). From 0.19.1 or earlier, the changes of 0.19.2 apply: A vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.19.3-linux-x86_64.tar.gz` |
-| **SHA-256** | `d127e33c9f3344b92d49033048f74989bdceada6488d73b5c81097a0439adb3a` |
-| **Built** | 2026-12-10, from gateway commit `64e59749` (tag `v0.19.3`) with control panel `v0.19.3.0`, see [the 0.19.3 notes](#0193-with-control-panel-01930) |
-| **Control panel** | 0.19.3.0, included at `panel/`, from commit `14cd984` (tag `v0.19.3.0`) |
+| **Version** | 0.20.0, with control panel 0.20.0.0. **Schema 1.141.0** (unchanged): from 0.19.2 or 0.19.3 update with `fireflo-install update`, gateway first, then the control panel — on an install that uses Kafka the updater asks you to say `--migrate` or `--no-migrate` even when nothing is pending; either is safe here, `--migrate` finds nothing to do. From 0.19.1 or any release back to 0.17.2 update with `fireflo-install update --migrate`; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.19.3 is the binary alone. 0.20.0 lets a platform (such as OMNI) see and manage its customers' SMPP logins: allowed addresses, sessions connected now, listeners and limits, refused binds (see [the 0.20.0 notes](#0200-with-control-panel-02000)); nothing changes for an install whose platform does not call them. From 0.19.2 or earlier, 0.19.3 corrects the update's own check, which said "no vendor is configured" while the vendors were still starting (see [the 0.19.3 notes](#0193-with-control-panel-01930)). From 0.19.1 or earlier, the changes of 0.19.2 apply: a vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.20.0-linux-x86_64.tar.gz` |
+| **SHA-256** | `053db83d8fb860133de878d600374dee54e0a234730de5bd5088597ed07287d2` |
+| **Built** | 2026-12-11, from gateway commit `57136be4` (tag `v0.20.0`) with control panel `v0.20.0.0`, see [the 0.20.0 notes](#0200-with-control-panel-02000) |
+| **Control panel** | 0.20.0.0, included at `panel/`, from commit `a36f195` (tag `v0.20.0.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.19.3-linux-jvm.tar.gz`, SHA-256 `416d85617d805436dc7006244799d48b3683d918aa4ae556881488e873fe6c42`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.20.0-linux-jvm.tar.gz`, SHA-256 `200b7be881054398c2902af469878e144f2c56b83377272d6ee4e3cda25c99a1`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.19.3-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.20.0-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.19.3-linux-jvm.tar.gz && cd fireflo-0.19.3-linux-jvm
+tar xzf fireflo-0.20.0-linux-jvm.tar.gz && cd fireflo-0.20.0-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.19.3-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.20.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.19.3-linux-x86_64.tar.gz
-cd fireflo-0.19.3-linux-x86_64
+tar xzf fireflo-0.20.0-linux-x86_64.tar.gz
+cd fireflo-0.20.0-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.19.3-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.20.0-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.19.3-linux-x86_64
+cd fireflo-0.20.0-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -665,11 +665,75 @@ this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
 
+### 0.20.0 with control panel 0.20.0.0
+
+**A platform (such as OMNI) can now see and manage its customers' SMPP logins: allowed IP addresses, the sessions
+connected now, the listeners and limits, and refused binds. No schema change (1.141.0 on both sides) and no new
+setting: from 0.19.2 or 0.19.3 update with `fireflo-install update`, gateway first, then the control panel (on an
+install that uses Kafka the updater asks for `--migrate` or `--no-migrate` even with nothing pending; either is
+safe); from 0.19.1 or earlier update with `--migrate` and read [the 0.19.2 notes](#0192-with-control-panel-01920)
+first.** Rollback to 0.19.3 is the binary alone. Gateway `57136be4` (tag `v0.20.0`), control panel 0.20.0.0
+(`a36f195`, tag `v0.20.0.0`). 0.20.0 contains everything in 0.19.3.
+
+**What changes.** A platform could create, reset, switch off and switch on a customer's SMPP logins, but could not
+see what the operator sees about them. From 0.20.0 it can, for the accounts it owns. Four new parts of the platform
+API, each announced on its own capability name:
+
+| Capability | What a platform can now do |
+| :--- | :--- |
+| `login_access` | Read each SMPP login's allowed IP addresses and its own limits (sessions in total and per bind type, messages a second). Replace a login's allowed addresses (`setLoginAccess`). |
+| `login_sessions` | See who is connected now with the customer's logins: bind type, client address and port, how long bound, messages submitted, receipts sent back, rate now (`loginSessions`). Drop one session or all of a login's (`disconnectLoginSessions`). |
+| `platform_listeners` | See the SMPP listeners and their plain and TLS ports (`platformStatus.listeners`), and the account's bind limit and messages-a-second ceiling on each, with the setting each comes from (`accountLimits`). |
+| `login_refusals` | See the binds that were refused for the customer's logins: wrong password, address not on the list, login switched off, session limit reached — when last, from which address, how many times (`loginRefusals`). |
+
+**Allowed addresses**
+
+- Up to 50 exact IPv4 or IPv6 addresses per login; an empty list means any address. A range or a host name is
+  refused with a message naming it. The same rules the reseller API already uses.
+- The new list is used for the next bind straight away on the server that took the change, and on the other
+  servers of a cluster at their next configuration check (every 30 seconds by default). No restart.
+- **A client already connected from an address that is no longer listed stays connected.** To end it, drop its
+  sessions with `disconnectLoginSessions`.
+- A bind from an address not on the list is answered exactly like a wrong password, so the list cannot be used to
+  find out whether a password was right.
+
+**Sessions, listeners, limits and refusals**
+
+- All four reads come from the memory of the server that answers the request. **On a cluster, each server shows
+  its own sessions and its own refused binds**; a session on another server is not listed and cannot be dropped
+  from this one.
+- Dropping a session places no hold: the client may connect again at once. To keep it out, switch the login off or
+  change its allowed addresses first.
+- Refused binds are kept in memory (the last 50,000 on the server since it started), so a busy or restarted server
+  may show less than the 24 hours asked for. At most 100 groups are answered, newest first, for up to 7 days back.
+
+**Who sees what.** Every call is limited to the accounts the platform owns. An account another platform owns, a
+login that is not the account's, and a session that is not the login's all answer "not found".
+
+**What does not change**
+
+- Nothing changes for an install whose platform does not call the new fields. The operator API, the reseller API
+  and the control panel behave as before.
+- **No database change**: the columns read and written (a login's allowed addresses and session limits) have
+  existed since schema 1.66.0. **No new setting.**
+- **Control panel 0.20.0.0:** version only. It expects schema 1.141.0, as 0.19.3.0 does.
+
+**Checked before release**
+
+- Gateway suite from a clean build, offline: network 13, core 3,184 (11 skipped), restapi 584 (1 skipped) and its
+  149 integration tests, app 14 — no failures, no errors.
+- Against a real database and a real SMPP listener: a login made by the platform binds, is listed and counted, is
+  dropped by the platform with no hold and binds again, is locked to another address and refused, the refusal is
+  listed as "address not allowed", allowing this address lets it bind again without a restart, and another
+  platform sees none of it.
+- Control panel: type check and lint clean; 2,122 tests pass.
+- Native build and its smoke test passed.
+
 ### 0.19.3 with control panel 0.19.3.0
 
 **The update's own check no longer says "no vendor is configured" while the vendors are still starting. No schema
-change (1.141.0 on both sides): from 0.19.2 update with `fireflo-install update` (no `--migrate`), gateway first,
-then the control panel; from 0.19.1 or earlier update with `--migrate` and read [the 0.19.2
+change (1.141.0 on both sides): from 0.19.2 update with `fireflo-install update`, gateway first, then the control panel (on an install that
+uses Kafka the updater asks for `--migrate` or `--no-migrate` even with nothing pending; either is safe); from 0.19.1 or earlier update with `--migrate` and read [the 0.19.2
 notes](#0192-with-control-panel-01920) first.** Rollback to 0.19.2 is the binary alone. Gateway `64e59749` (tag
 `v0.19.3`), control panel 0.19.3.0 (`14cd984`, tag `v0.19.3.0`). 0.19.3 contains everything in 0.19.2.
 
