@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.20.0, with control panel 0.20.0.0. **Schema 1.141.0** (unchanged): from 0.19.2 or 0.19.3 update with `fireflo-install update`, gateway first, then the control panel — on an install that uses Kafka the updater asks you to say `--migrate` or `--no-migrate` even when nothing is pending; either is safe here, `--migrate` finds nothing to do. From 0.19.1 or any release back to 0.17.2 update with `fireflo-install update --migrate`; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. Rollback to 0.19.3 is the binary alone. 0.20.0 lets a platform (such as OMNI) see and manage its customers' SMPP logins: allowed addresses, sessions connected now, listeners and limits, refused binds (see [the 0.20.0 notes](#0200-with-control-panel-02000)); nothing changes for an install whose platform does not call them. From 0.19.2 or earlier, 0.19.3 corrects the update's own check, which said "no vendor is configured" while the vendors were still starting (see [the 0.19.3 notes](#0193-with-control-panel-01930)). From 0.19.1 or earlier, the changes of 0.19.2 apply: a vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.20.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `053db83d8fb860133de878d600374dee54e0a234730de5bd5088597ed07287d2` |
-| **Built** | 2026-12-11, from gateway commit `57136be4` (tag `v0.20.0`) with control panel `v0.20.0.0`, see [the 0.20.0 notes](#0200-with-control-panel-02000) |
-| **Control panel** | 0.20.0.0, included at `panel/`, from commit `a36f195` (tag `v0.20.0.0`) |
+| **Version** | 0.21.1, with control panel 0.21.1.0. 0.21.0 was not published; 0.21.1 is the first release of this work, and in it a platform's prices under Pricing → Everyone are for that platform's own customers only (see [the 0.21.1 notes](#0211-with-control-panel-02110)). **Schema 1.142.0**: from 0.20.0 or any release back to 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. The migration adds one column and one table and drops nothing; rollback to 0.20.0 is the binary alone. 0.21.0 lets a platform (such as OMNI) write its price list once under Pricing → Everyone and keep on each account only the prices that differ, by shared filters, and limit an account to allowed destinations (see [the 0.21.0 notes](#0210-with-control-panel-02100)); nothing changes for an install whose platform does not call them, or that reads its configuration from files. A control panel that connects with its own writer role needs one `GRANT`. From 0.19.3 or earlier, 0.20.0 lets a platform see and manage its customers' SMPP logins (see [the 0.20.0 notes](#0200-with-control-panel-02000)). From 0.19.2 or earlier, 0.19.3 corrects the update's own check, which said "no vendor is configured" while the vendors were still starting (see [the 0.19.3 notes](#0193-with-control-panel-01930)). From 0.19.1 or earlier, the changes of 0.19.2 apply: a vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.21.1-linux-x86_64.tar.gz` |
+| **SHA-256** | `1c44c07c0b8bc60341a54180c26b3383c9a670316e5c1c8eb68a2cdfda3f6e10` |
+| **Built** | 2026-12-16, from gateway commit `120af687` (tag `v0.21.1`) with control panel `v0.21.1.0`, see [the 0.21.1 notes](#0211-with-control-panel-02110) |
+| **Control panel** | 0.21.1.0, included at `panel/`, from commit `39731a5` (tag `v0.21.1.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.20.0-linux-jvm.tar.gz`, SHA-256 `200b7be881054398c2902af469878e144f2c56b83377272d6ee4e3cda25c99a1`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.21.1-linux-jvm.tar.gz`, SHA-256 `bfa58a1b88bbd3e815ab6138d6030dd31a8add81cabfd7621fd19ca12d815734`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.20.0-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.21.1-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.20.0-linux-jvm.tar.gz && cd fireflo-0.20.0-linux-jvm
+tar xzf fireflo-0.21.1-linux-jvm.tar.gz && cd fireflo-0.21.1-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.20.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.21.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.20.0-linux-x86_64.tar.gz
-cd fireflo-0.20.0-linux-x86_64
+tar xzf fireflo-0.21.1-linux-x86_64.tar.gz
+cd fireflo-0.21.1-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.20.0-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.21.1-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.20.0-linux-x86_64
+cd fireflo-0.21.1-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -664,6 +664,104 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.21.1 with control panel 0.21.1.0
+
+Gateway `main` at the `chore(release): 0.21.1` commit, tag `v0.21.1`. Control panel `main` at `39731a5`, tag
+`v0.21.1.0`. Schema **1.142.0** (unchanged from 0.21.0).
+
+#### What changes
+In 0.21.0 a platform's prices under **Pricing → Everyone** were tried before the operator's own default prices
+for **every** account on the gateway. An account you made on the gateway yourself would have been charged the
+platform's prices. 0.21.0 was not published; 0.21.1 replaces it.
+
+From 0.21.1 **a platform's prices under Everyone are for that platform's own customers only**.
+- An account the platform made (OMNI's customers) is priced as in 0.21.0: its own prices, then its tags, then the
+  platform's list under Everyone, then your default prices.
+- An account you made on the gateway yourself is priced exactly as in 0.20.0: its own prices, its tags, your
+  default prices. With no price of its own and none of yours, it is unpriced, as before.
+- A units customer is priced as the account that pays for it.
+- A price check with no account named answers your default prices only.
+
+##### Control panel
+- **Pricing → Everyone**: the block reads "Set by OMNI, for OMNI's customers only", says how many accounts it
+  applies to, and that accounts you made yourself use your own default prices below.
+- **An account's Tariff**: "Which price applies" and "Everyone's price" count the platform's lines only for an
+  account that platform owns.
+- The "accounts with no price" check no longer counts a platform's lines as cover for your own accounts.
+
+#### Database and settings
+No change. Everything else is as in the 0.21.0 notes.
+
+#### Upgrade
+From 0.21.0: the gateway binary and the control panel; no migration.
+From 0.20.0 or earlier: as the 0.21.0 notes say (`fireflo-install update … --migrate`, then the control panel).
+
+#### Checked before release
+- Gateway unit suites, and database-backed tests of each kind of account against the same price lists.
+- On a staging pair: an OMNI customer kept OMNI's price; another platform's account and a check with no account
+  no longer got it; OMNI's price equalled the gateway's for every account, product and country.
+
+### 0.21.0 with control panel 0.21.0.0
+
+*Not published: replaced by 0.21.1. Kept because 0.21.1 is this release plus the change above.*
+
+Gateway `main` at the `chore(release): 0.21.0` commit, tag `v0.21.0`. Control panel `main` at `37d79aa`, tag
+`v0.21.0.0`. Schema **1.142.0**.
+
+#### What changes
+A platform (such as OMNI) could price a customer only by writing that account's whole price table, so one list
+price was copied onto every account. From 0.21.0 a platform can write its price list **once**, under
+**Pricing → Everyone**, and keep on each account only the prices that differ.
+
+Needs the configuration in the database (`FIREFLO_CONFIG_SOURCE=db`). A gateway that reads its configuration from
+files behaves as before and does not announce the new ability.
+
+##### For the operator
+- **Pricing → Everyone** shows a read-only block "Set by OMNI" above your own default prices. OMNI's lines are
+  tried first, then yours. Saving your own lines never changes OMNI's.
+- **Filters** shows OMNI's filters (named `omni-…`) marked and read-only. You can use them in your routing rules.
+- **Accounts → an account → Tariff** shows the account's own prices set by OMNI, each with Everyone's price beside
+  it.
+- **Accounts → an account → Destinations** (new tab): the countries or networks the account may send to. Empty
+  means no limit. A message to another destination is refused at submit; call records show the reason
+  "destination not allowed".
+- OMNI's default prices apply to **every account on the gateway**, including accounts you made by hand.
+
+##### For a platform (API)
+Capability `pricing_default`. All on the platform API (`POST /graphql` on the management port); the same calls
+exist as REST under `/manage`.
+- `pricingFilters` / `setPricingFilters`: the caller's filters, replaced whole.
+- `defaultPricing` / `setDefaultPricing`: the caller's lines under Everyone, replaced whole, in the order given.
+- `setTariff`: a rule may name a `filter` in place of prefixes or a network.
+- `setAccountDestinations`, `Account.destinations`: an account's allowed destinations.
+- New refusal codes: `OWNED`, `UNOWNED`, `IN_USE`, `CURRENCY`, `UNKNOWN_FILTER`, `UNKNOWN_PRODUCT`,
+  `CONFIG_SOURCE`, and at submit `DESTINATION_NOT_ALLOWED`.
+
+#### Database
+Migration `V1.142.0` (applied by `fireflo-install update … --migrate`; nothing dropped or renamed):
+- `app_filter.managed_by`: who owns a filter; empty means the operator.
+- New table `app_account_destination` (account, filter).
+
+A control panel that connects with its own writer role needs, once, run by the table owner:
+`GRANT SELECT ON app_account_destination TO <that role>;`
+
+#### Settings
+None new.
+
+#### Upgrade
+1. Gateway: `sudo ./scripts/fireflo-install update --tenant <tenant> --from ./gateway --migrate` (with your usual
+   options).
+2. Control panel (from the package's `panel` folder):
+   `sudo ./scripts/fireflo-panel-install update --tenant <tenant> --vhost <vhost>`.
+3. OMNI 1.32.0 after the gateway.
+
+#### Checked before release
+- Gateway unit suites and the database-backed tests for every new call; control panel unit tests and build.
+- Installed as previews on a staging pair and a pre-production server with OMNI 1.32.0: prices compared for every
+  account before and after, refusals at submit, real sends to an SMPP simulator.
+- Two older database-backed tests (`GraphQlPlatformScopeContainerTest`) fail the same way on 0.20.0; not caused
+  by this release.
 
 ### 0.20.0 with control panel 0.20.0.0
 
