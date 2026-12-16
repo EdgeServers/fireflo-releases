@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.21.1, with control panel 0.21.1.0. 0.21.0 was not published; 0.21.1 is the first release of this work, and in it a platform's prices under Pricing → Everyone are for that platform's own customers only (see [the 0.21.1 notes](#0211-with-control-panel-02110)). **Schema 1.142.0**: from 0.20.0 or any release back to 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. The migration adds one column and one table and drops nothing; rollback to 0.20.0 is the binary alone. 0.21.0 lets a platform (such as OMNI) write its price list once under Pricing → Everyone and keep on each account only the prices that differ, by shared filters, and limit an account to allowed destinations (see [the 0.21.0 notes](#0210-with-control-panel-02100)); nothing changes for an install whose platform does not call them, or that reads its configuration from files. A control panel that connects with its own writer role needs one `GRANT`. From 0.19.3 or earlier, 0.20.0 lets a platform see and manage its customers' SMPP logins (see [the 0.20.0 notes](#0200-with-control-panel-02000)). From 0.19.2 or earlier, 0.19.3 corrects the update's own check, which said "no vendor is configured" while the vendors were still starting (see [the 0.19.3 notes](#0193-with-control-panel-01930)). From 0.19.1 or earlier, the changes of 0.19.2 apply: a vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
-| **File** | `fireflo-0.21.1-linux-x86_64.tar.gz` |
-| **SHA-256** | `1c44c07c0b8bc60341a54180c26b3383c9a670316e5c1c8eb68a2cdfda3f6e10` |
-| **Built** | 2026-12-16, from gateway commit `120af687` (tag `v0.21.1`) with control panel `v0.21.1.0`, see [the 0.21.1 notes](#0211-with-control-panel-02110) |
-| **Control panel** | 0.21.1.0, included at `panel/`, from commit `39731a5` (tag `v0.21.1.0`) |
+| **Version** | 0.22.0, with control panel 0.22.0.0. 0.22.0 lets a platform (such as OMNI) write each vendor's costs and read the cost of each message back (see [the 0.22.0 notes](#0220-with-control-panel-02200)); nothing changes for an install whose platform does not call them. From 0.21.1 it is the binary and the control panel, with no migration. From 0.20.0 or earlier, 0.21.1 lets a platform write its price list once under Pricing → Everyone, for that platform's own customers only (see [the 0.21.1 notes](#0211-with-control-panel-02110); 0.21.0 was not published). **Schema 1.142.0**: from 0.20.0 or any release back to 0.17.2 update with `fireflo-install update --migrate`, gateway first, then the control panel; from 0.17.1 or earlier, the same, as the 0.17.2 notes say. The migration adds one column and one table and drops nothing; rollback to 0.20.0 is the binary alone. 0.21.0 lets a platform (such as OMNI) write its price list once under Pricing → Everyone and keep on each account only the prices that differ, by shared filters, and limit an account to allowed destinations (see [the 0.21.0 notes](#0210-with-control-panel-02100)); nothing changes for an install whose platform does not call them, or that reads its configuration from files. A control panel that connects with its own writer role needs one `GRANT`. From 0.19.3 or earlier, 0.20.0 lets a platform see and manage its customers' SMPP logins (see [the 0.20.0 notes](#0200-with-control-panel-02000)). From 0.19.2 or earlier, 0.19.3 corrects the update's own check, which said "no vendor is configured" while the vendors were still starting (see [the 0.19.3 notes](#0193-with-control-panel-01930)). From 0.19.1 or earlier, the changes of 0.19.2 apply: a vendor that answers slowly no longer makes the gateway send messages twice or drop its own sessions: each bind keeps only as many submits unanswered as the vendor answers in time, a busy session is not dropped for one late keep-alive, a message accepted late is not submitted again, an unanswered submit can go to another vendor of its route group, and the vendor reads "Answering slowly". **read [the 0.19.2 notes](#0192-with-control-panel-01920) before updating**: four of these change how a running gateway behaves. From 0.19.0 or earlier, **also read [the 0.19.1 notes](#0191-with-control-panel-01910)**: a vendor's retryable refusal goes to another vendor of the same route group, and a vendor's waiting count no longer reads up to twice the truth on Kafka. From 0.18.5 or earlier, also see [the 0.19.0 notes](#0190-with-control-panel-01900): every message carries the network (MCC/MNC) of its destination, and a control panel read role not named `fireflo_ro` needs one `GRANT`. From 0.18.4 or earlier, also see [the 0.18.5 notes](#0185-with-control-panel-01850). From 0.18.3 or earlier, **read [the 0.18.4 notes](#0184-with-control-panel-01840) before updating**: a submit refused for an unclear hand-off is now refunded after about a minute, not at once, and a vendor without `threadCount` gets more send lanes. From 0.18.2 or earlier, also see [the 0.18.3 notes](#0183-with-control-panel-01830). From 0.18.1 or earlier, **read [the 0.18.2 notes](#0182-with-control-panel-01820) before updating** if your clients send `client_ref`: while the gateway's database is down, such sends are refused (retryable) instead of risking a second copy. From 0.18.0 or earlier, also see [the 0.18.1 notes](#0181-with-control-panel-01810). From 0.17.3 or earlier, also see [the 0.18.0 notes](#0180-with-control-panel-01800). From 0.17.2 or earlier, **read [the 0.17.3 notes](#0173-with-control-panel-01730) before updating**: a proxy on another host, callbacks to private addresses, REST `/manage` callers that send no `ref`, and a TLS vendor dialled by a name its certificate does not carry each need a step. From 0.16.5 or earlier, also mind the one manual `GRANT` when the control panel writes through its own database role (see [the 0.17.0 notes](#0170-with-control-panel-01700)). |
+| **File** | `fireflo-0.22.0-linux-x86_64.tar.gz` |
+| **SHA-256** | `4a35d679ff6a94b84e4155643954b60d5d233a2d7cd4f80d109b70a68ab88bd6` |
+| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`) with control panel `v0.22.0.0`, see [the 0.22.0 notes](#0220-with-control-panel-02200) |
+| **Control panel** | 0.22.0.0, included at `panel/`, from commit `9040d2d` (tag `v0.22.0.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.21.1-linux-jvm.tar.gz`, SHA-256 `bfa58a1b88bbd3e815ab6138d6030dd31a8add81cabfd7621fd19ca12d815734`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `443d9f1c69d9b0babfe1abfedec7897e9f68a80da15bc627e74dca66faf9cbd5`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.21.1-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.22.0-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.21.1-linux-jvm.tar.gz && cd fireflo-0.21.1-linux-jvm
+tar xzf fireflo-0.22.0-linux-jvm.tar.gz && cd fireflo-0.22.0-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.21.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.22.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.21.1-linux-x86_64.tar.gz
-cd fireflo-0.21.1-linux-x86_64
+tar xzf fireflo-0.22.0-linux-x86_64.tar.gz
+cd fireflo-0.22.0-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.21.1-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.22.0-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.21.1-linux-x86_64
+cd fireflo-0.22.0-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -664,6 +664,60 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.22.0 with control panel 0.22.0.0
+
+Gateway `main` at the `chore(release): 0.22.0` commit, tag `v0.22.0`. Control panel `main` at `9040d2d`, tag
+`v0.22.0.0`. Schema **1.142.0** (unchanged).
+
+#### What changes
+A platform (such as OMNI) can now write what each vendor charges, and reads the cost of each message back.
+
+##### Vendor costs set by a platform
+- A platform writes the cost lines of one vendor at a time, by the same shared filters it uses for selling prices
+  (a country's numbers, or one network). Needs the configuration in the database.
+- The platform's costs for a vendor are tried before your own costs of the same kind. As for every cost, a line
+  for one product comes before a line for any product, so your product-specific cost still comes before the
+  platform's any-product cost.
+- A cost applies to every message sent through that vendor, whichever account sent it.
+- With a selling price and a cost both known, a message's margin is known, as before.
+
+##### Cost on the records a platform reads
+- The record stream and the platform's message read now carry the vendor's cost and its currency. A platform
+  still reads only the accounts it owns.
+
+##### Control panel
+- **Pricing → Vendor costs** and a vendor's **Cost rates** tab show a read-only "Set by OMNI" block above your own
+  costs: product, filter, what it matches, cost per segment, when it was written. Your own costs stay editable,
+  and saving them never changes the platform's.
+- Vendor lists say how many of a vendor's costs are the platform's. A vendor with only platform costs no longer
+  reads as having none.
+
+#### For a platform (API)
+- Capabilities `vendor_costs` (database configuration only) and `cdr_cost`.
+- `vendorCosts(ref, vendor)` and `setVendorCosts(ref, vendor, currency, rules)` on the platform API; REST
+  `GET/PUT /manage/vendors/{vendor}/costs`. A rule is a product (or none for any), one of the caller's filters and
+  a price. The vendor is named as the route targets name it.
+- New refusal code `UNKNOWN_VENDOR`. A filter used by a cost line cannot be dropped (`IN_USE` names the vendor).
+- gRPC `CdrMessage` gains `cost` (field 22) and `cost_currency` (field 23); the platform `Message` gains
+  `costCurrency`.
+
+#### Database and settings
+No change.
+
+#### Upgrade
+From 0.21.1: the gateway binary and the control panel; no migration.
+From 0.20.0 or earlier: as the 0.21.0 notes say (`fireflo-install update … --migrate`, then the control panel).
+
+#### Not in this release
+- The Python helper files of the staging load-test tool were not regenerated for the two new record fields. No
+  customer tool uses them.
+
+#### Checked before release
+- Gateway unit suites and database-backed tests of each new call and of the cost on a rated message and on the
+  record stream; control panel unit tests and build.
+- On a staging pair and a pre-production server with OMNI 1.33.0: costs written, read back and removed; real
+  sends to an SMPP simulator recorded with cost and margin.
 
 ### 0.21.1 with control panel 0.21.1.0
 
