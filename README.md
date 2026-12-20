@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.22.0, with control panel 0.22.0.3. Control panel 0.22.0.3 makes lists and exports read much faster, shows a truer row estimate and file sizes on exports, and cuts Usage and statement days in the time zone chosen at the top (see [the 0.22.0.3 notes](#0220-with-control-panel-02203)); a gateway already on 0.22.0 only needs the control panel updated. |
+| **Version** | 0.22.0, with control panel 0.22.0.4. Control panel 0.22.0.4 adds a Download Center that lists every export, customers' included, with Try again and Delete; plain words for failures; and it stops showing retry counts to customers (see [the 0.22.0.4 notes](#0220-with-control-panel-02204)); a gateway already on 0.22.0 only needs the control panel updated. |
 | **File** | `fireflo-0.22.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `8013cca8a4aaeb24946b47a39daa2fef90c420a05d3ea0eb07601da0a82b8bbf` |
-| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.3` (the gateway binary is unchanged), see [the 0.22.0.3 notes](#0220-with-control-panel-02203) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
-| **Control panel** | 0.22.0.3, included at `panel/`, from commit `c570090` (tag `v0.22.0.3`) |
+| **SHA-256** | `f25d6964f0c801c4655844290337fcacd9cd446f597533c9161e504060c7ab22` |
+| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.4` (the gateway binary is unchanged), see [the 0.22.0.4 notes](#0220-with-control-panel-02204) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
+| **Control panel** | 0.22.0.4, included at `panel/`, from commit `4da693f` (tag `v0.22.0.4`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `454f691d0170b1565845cc184cccf5bdcce7396eb0c8fe620388f746b8bc3ecc`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `f3d18f002012c05cc3fb44628d6ffb35834c7958c4119eacc2cdfeeb924f0418`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.22.0's third tarballs (with control panel 0.22.0.2) are in this
+withdrawn and their tarballs removed from this tree. 0.22.0's fourth tarballs (with control panel 0.22.0.3) are in this
+repository's history at commit `6dcffbf`. 0.22.0's third tarballs (with control panel 0.22.0.2) are in this
 repository's history at commit `9577cd9`. 0.22.0's second tarballs (with control panel 0.22.0.1) are in this
 repository's history at commit `b55af06`. 0.22.0's first tarballs (with control panel 0.22.0.0) are in this
 repository's history at commit `5c2c210`. 0.19.0's last tarballs (with control panel 0.19.0.1) are in this
@@ -667,6 +668,46 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.22.0 with control panel 0.22.0.4
+
+Same gateway (`2648d94b`, tag `v0.22.0`, schema 1.142.0); the tarballs carry the newer control panel
+(`4da693f`, tag `v0.22.0.4`). The gateway binary and the Java build are byte-for-byte those of the first 0.22.0
+tarballs. A gateway already on 0.22.0 needs nothing: `fireflo-panel-install update` brings an existing control
+panel to 0.22.0.4. No schema change, no configuration key, nothing to set.
+
+**What changes in control panel 0.22.0.4**
+
+- **Download Center.** A new entry in the sidebar, under Reports, lists every export in one place: messages,
+  refused messages and account statements, newest first. Each row shows what it is, its period and filters, when
+  it was requested and by whom, its state with rows and size, and the actions that apply: Download, Continue,
+  Try again, Cancel, Delete. Filters for kind, state, who requested it, account and text. The entry shows a count
+  while your own exports are being prepared.
+- **Customers' exports are listed too**, marked "Customer" with the account and login. An operator can download,
+  cancel or delete one; each is written to the audit log with the account. The file is exactly the customer's own.
+- **Messages and Refused pages** no longer carry the Downloads table. After Start export, a line shows the
+  export's live state with a link to the Download Center.
+- **Account statement:** "Prepared files" shows each file's period and when it was requested, with Download,
+  Try again, Delete, Continue and Cancel. Before, a failed file showed only the database's own error and could not
+  be removed.
+- **Plain words for failures.** A timeout reads "The database was too busy to finish this. Try again." The
+  original text is behind Details, for operators only.
+- **Try again** starts the same export again with the same period, filters, time zone and rows per file.
+
+**Customer portal**
+- A **Downloads** page lists the customer's own exports; the Messages page shows the same short line and link.
+- **Retry count is no longer shown or exported to customers**, and the portal lists one row per message. A
+  customer could reach every attempt of a message, and filter by vendor, listener or tag, by editing the page's
+  address; those are now ignored.
+- A test now pins exactly which columns a customer can export, so a column added for operators cannot reach
+  customers by accident.
+- A customer is no longer told how much free disk the server has when an export cannot start, and never sees a
+  database error.
+
+**Good to know**
+- Exports made before the update stay listed and can be downloaded and deleted. Try again is offered for an older
+  statement file, but not for an older messages export: it did not record its request.
+- Operators cannot continue or retry a customer's export; the customer can.
 
 ### 0.22.0 with control panel 0.22.0.3
 
