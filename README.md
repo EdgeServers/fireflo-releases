@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.22.0, with control panel 0.22.0.2. Control panel 0.22.0.2 makes message exports finish on a busy server, splits them into files of a chosen number of rows inside one zip, and makes an export use the filters and dates shown (see [the 0.22.0.2 notes](#0220-with-control-panel-02202)); a gateway already on 0.22.0 only needs the control panel updated. |
+| **Version** | 0.22.0, with control panel 0.22.0.3. Control panel 0.22.0.3 makes lists and exports read much faster, shows a truer row estimate and file sizes on exports, and cuts Usage and statement days in the time zone chosen at the top (see [the 0.22.0.3 notes](#0220-with-control-panel-02203)); a gateway already on 0.22.0 only needs the control panel updated. |
 | **File** | `fireflo-0.22.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `f082542bd912eeb054971f331a893e9429997333ab2366b3a306244a17b2181e` |
-| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.2` (the gateway binary is unchanged), see [the 0.22.0.2 notes](#0220-with-control-panel-02202) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
-| **Control panel** | 0.22.0.2, included at `panel/`, from commit `e3aecb4` (tag `v0.22.0.2`) |
+| **SHA-256** | `8013cca8a4aaeb24946b47a39daa2fef90c420a05d3ea0eb07601da0a82b8bbf` |
+| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.3` (the gateway binary is unchanged), see [the 0.22.0.3 notes](#0220-with-control-panel-02203) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
+| **Control panel** | 0.22.0.3, included at `panel/`, from commit `c570090` (tag `v0.22.0.3`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `681fb0f14363da72f1b923ad4fb9185f1af0633cd048fcd7cca443151203aad1`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `454f691d0170b1565845cc184cccf5bdcce7396eb0c8fe620388f746b8bc3ecc`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.22.0's second tarballs (with control panel 0.22.0.1) are in this
+withdrawn and their tarballs removed from this tree. 0.22.0's third tarballs (with control panel 0.22.0.2) are in this
+repository's history at commit `9577cd9`. 0.22.0's second tarballs (with control panel 0.22.0.1) are in this
 repository's history at commit `b55af06`. 0.22.0's first tarballs (with control panel 0.22.0.0) are in this
 repository's history at commit `5c2c210`. 0.19.0's last tarballs (with control panel 0.19.0.1) are in this
 repository's history at commit `605b0a7`. 0.19.0's first tarballs (with control panel 0.19.0.0) are in this
@@ -666,6 +667,39 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.22.0 with control panel 0.22.0.3
+
+Same gateway (`2648d94b`, tag `v0.22.0`, schema 1.142.0); the tarballs carry the newer control panel
+(`c570090`, tag `v0.22.0.3`). The gateway binary and the Java build are byte-for-byte those of the first 0.22.0
+tarballs. A gateway already on 0.22.0 needs nothing: `fireflo-panel-install update` brings an existing control
+panel to 0.22.0.3. No schema change, no configuration key, nothing to set.
+
+**What changes in control panel 0.22.0.3**
+
+- **Lists and exports read much faster.** The control panel no longer lets PostgreSQL compile each query before
+  running it (`jit=off` on the panel's own connections). The call records sit in one table per day, so a plan has
+  hundreds of branches and the compiling took longer than the read: on a production server one page of an export
+  went from about 1 second to under a tenth. Nothing changes for the gateway or for other users of the database.
+- **A truer row estimate before an export.** When the filters are a period with an account, product, login or
+  vendor, "About N rows" comes from the hourly usage figures and is close to exact. With other filters it reads
+  "Rough guess" and says the real count shows as the export runs.
+- **File sizes on exports.** The size written so far while an export runs; the zip's size and the size once
+  unzipped when it is ready; and an estimated size before it starts.
+- **A date without a time means the whole day.** From and To on Messages are a date with an optional time: a date
+  alone gives 00:00 and 23:59, where before the browser filled in the current time of day.
+- **Usage and statements follow the time zone chosen at the top.** Days are cut in that zone and the page says
+  which zone its days are in; a period's total equals the Messages count for the same account and window.
+  - In a zone that is not a whole number of hours from UTC (India, Nepal), days are exact for one account over
+    up to seven days. For all accounts, or a longer period, days are cut on the hour and the page says so.
+  - Days older than the hourly usage figures go back stay billing-zone days, with a notice.
+  - Both statement CSVs gain a last column with the local time in the chosen zone.
+- **Closing a period is unchanged:** it invoices billing-zone days, and the dialog says so when the screen is in
+  another zone. A closed invoice is compared with the screen only in the billing zone.
+
+**Good to know**
+- Exports made before the update show their rows and final size as before.
+- The estimate needs the hourly usage figures to be current (under three hours old); otherwise it is a rough guess.
 
 ### 0.22.0 with control panel 0.22.0.2
 
