@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.22.0, with control panel 0.22.0.4. Control panel 0.22.0.4 adds a Download Center that lists every export, customers' included, with Try again and Delete; plain words for failures; and it stops showing retry counts to customers (see [the 0.22.0.4 notes](#0220-with-control-panel-02204)); a gateway already on 0.22.0 only needs the control panel updated. |
+| **Version** | 0.22.0, with control panel 0.22.0.5. Control panel 0.22.0.5 makes the export's row estimate follow the chosen outcome (see [the 0.22.0.5 notes](#0220-with-control-panel-02205)); 0.22.0.4 added the Download Center (see [the 0.22.0.4 notes](#0220-with-control-panel-02204)). A gateway already on 0.22.0 only needs the control panel updated. |
 | **File** | `fireflo-0.22.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `f25d6964f0c801c4655844290337fcacd9cd446f597533c9161e504060c7ab22` |
-| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.4` (the gateway binary is unchanged), see [the 0.22.0.4 notes](#0220-with-control-panel-02204) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
-| **Control panel** | 0.22.0.4, included at `panel/`, from commit `4da693f` (tag `v0.22.0.4`) |
+| **SHA-256** | `4f5bfa6fd6940f5dca535388f84d008386c1f616c67586a144efb2874646b304` |
+| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.5` (the gateway binary is unchanged), see [the 0.22.0.5 notes](#0220-with-control-panel-02205) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
+| **Control panel** | 0.22.0.5, included at `panel/`, from commit `8633b6d` (tag `v0.22.0.5`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `f3d18f002012c05cc3fb44628d6ffb35834c7958c4119eacc2cdfeeb924f0418`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `e76c11c6db23023ccf6506cca25b5c3cd8cbfd6ee39b2fd4621bdc1ba6d9f316`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.22.0's fourth tarballs (with control panel 0.22.0.3) are in this
+withdrawn and their tarballs removed from this tree. 0.22.0's fifth tarballs (with control panel 0.22.0.4) are in this
+repository's history at commit `37d3cc8`. 0.22.0's fourth tarballs (with control panel 0.22.0.3) are in this
 repository's history at commit `6dcffbf`. 0.22.0's third tarballs (with control panel 0.22.0.2) are in this
 repository's history at commit `9577cd9`. 0.22.0's second tarballs (with control panel 0.22.0.1) are in this
 repository's history at commit `b55af06`. 0.22.0's first tarballs (with control panel 0.22.0.0) are in this
@@ -668,6 +669,24 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.22.0 with control panel 0.22.0.5
+
+Same gateway (`2648d94b`, tag `v0.22.0`, schema 1.142.0); the tarballs carry the newer control panel
+(`8633b6d`, tag `v0.22.0.5`). The gateway binary and the Java build are byte-for-byte those of the first 0.22.0
+tarballs. A gateway already on 0.22.0 needs nothing: `fireflo-panel-install update` brings an existing control
+panel to 0.22.0.5. No schema change, no configuration key, nothing to set.
+
+**What changes in control panel 0.22.0.5**
+
+- **The export's row estimate follows the outcome.** With an outcome chosen (Delivered, Failed, Expired, still
+  waiting), "About N rows" showed the same figure as with no outcome, so the filter looked ignored. The estimate
+  now reads that outcome's own count from the hourly usage figures. The exported file was always filtered
+  correctly; only the estimate was wrong.
+
+**Good to know**
+- The hourly figures do not keep rejected and dropped messages apart: choosing either shows both together, so
+  that estimate can be higher than the file.
 
 ### 0.22.0 with control panel 0.22.0.4
 
