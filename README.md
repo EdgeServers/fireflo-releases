@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.23.1, with control panel 0.23.1.0. The call record purge previews what it will delete, runs in the background and can be followed and stopped; every move, summary and purge is logged to a file; new `fireflo cdr report`, `cdr days` and `usage check`; a database size warning; and the time the router waits for the queue server is measured and shown on the Connectivity monitor (see [the 0.23.1 notes](#0231-with-control-panel-02310)). Schema 1.143.0. |
+| **Version** | 0.23.1, with control panel 0.23.1.1. Control panel 0.23.1.1 prints the purge commands with their full path, as code with a copy button (see [the 0.23.1.1 notes](#0231-with-control-panel-02311)); a gateway already on 0.23.1 only needs the control panel updated. In 0.23.1: the call record purge previews what it will delete, runs in the background and can be followed and stopped; every move, summary and purge is logged to a file; new `fireflo cdr report`, `cdr days` and `usage check`; a database size warning; and the time the router waits for the queue server is measured and shown on the Connectivity monitor (see [the 0.23.1 notes](#0231-with-control-panel-02310)). Schema 1.143.0. |
 | **File** | `fireflo-0.23.1-linux-x86_64.tar.gz` |
-| **SHA-256** | `60b094396d085a41ca245d6b49d0ca818dcbf9863d6b188d284a6a5307dc66f8` |
-| **Built** | 2026-12-27, from gateway commit `5da2b6dd` (tag `v0.23.1`) |
-| **Control panel** | 0.23.1.0, included at `panel/`, from commit `020f183` (tag `v0.23.1.0`) |
+| **SHA-256** | `b928245826de062d0b3f959f9a58e78dc5b37f8e422cc9f2f5a077019503b4af` |
+| **Built** | 2026-12-27, from gateway commit `5da2b6dd` (tag `v0.23.1`); re-cut 2026-12-28 with control panel `v0.23.1.1` (the gateway binary is unchanged), see [the 0.23.1.1 notes](#0231-with-control-panel-02311) and [the 0.23.1 notes](#0231-with-control-panel-02310) |
+| **Control panel** | 0.23.1.1, included at `panel/`, from commit `4141695` (tag `v0.23.1.1`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.23.1-linux-jvm.tar.gz`, SHA-256 `55a556e0c01bd90675b2abd7eba7baa8b08309994c21a9cbbede36fb021c8fa1`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.23.1-linux-jvm.tar.gz`, SHA-256 `5cd6aef832f6d5d3614ee14f626cab19d60b02d5f2fdea43e5eaed584a8b6aca`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -603,7 +603,8 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.23.0 was cut but never published (0.23.1 carries
+withdrawn and their tarballs removed from this tree. 0.23.1's first tarballs (with control panel 0.23.1.0) are in this
+repository's history at commit `9b6ec1d`. 0.23.0 was cut but never published (0.23.1 carries
 it). 0.22.0's last tarballs (with control panel 0.22.0.5) are in this
 repository's history at commit `bab2976`. 0.22.0's fifth tarballs (with control panel 0.22.0.4) are in this
 repository's history at commit `37d3cc8`. 0.22.0's fourth tarballs (with control panel 0.22.0.3) are in this
@@ -671,6 +672,45 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.23.1 with control panel 0.23.1.1
+
+Same gateway (`5da2b6dd`, tag `v0.23.1`, schema 1.143.0); the tarballs carry the newer control panel
+(`4141695`, tag `v0.23.1.1`). The gateway binary and the Java build are byte-for-byte those of the first 0.23.1
+tarballs. A gateway already on 0.23.1 needs nothing: `fireflo-panel-install update` brings an existing control
+panel to 0.23.1.1. No schema change.
+
+**What changes in control panel 0.23.1.1**
+
+- **The purge commands carry their full path.** Reports → Archives → Call records listed `fireflo usage purge …`.
+  The installer puts that command at `<the gateway's app directory>/bin/fireflo` and on nobody's PATH, so a line
+  copied from the page answered "command not found". The page now prints the path, for example
+  `/opt/fireflo/bin/fireflo usage purge --keep-days 60 --dry-run`: the five purge commands, the command in the
+  size warning and the day check's command.
+- **Shown as code.** Each command is its own block on one line, with a copy button. The list has the padding it
+  was missing.
+- **The Purge row above the list shows the preview.** It showed `FIREFLO_CDR_PURGE=true fireflo usage purge`,
+  which skips the question 0.23.0 added. It now shows `… usage purge --dry-run` and points at the list.
+
+**One new line in `panel.env`**
+
+- `FIREFLO_GATEWAY_CLI`: the full path of the gateway's `fireflo` command on this host. `fireflo-panel-install`
+  writes it on install, and on update when the file has none; a value already there is kept. Nothing to set by
+  hand.
+- A control panel whose gateway is on another host has no such command beside it: the line stays out, and the
+  page prints `fireflo` and says where the command lives.
+
+**Good to know**
+- Run the commands with `sudo`, or as the gateway's own user: the gateway's settings file is not readable to
+  anyone else.
+- Still a command only. Nothing schedules a purge and the control panel cannot start one.
+
+**Checked before release**
+- Control panel unit tests, type check, lint and a production build.
+- The installer's `update`, run for real against a test install: it built the panel and wrote the new line; a
+  second run kept it. A new test runs the installer file on every test run.
+- The tarballs: everything outside `panel/` is byte-for-byte the first 0.23.1 tarballs'.
+- Not checked before signing: the page in a browser.
 
 ### 0.23.1 with control panel 0.23.1.0
 
