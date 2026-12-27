@@ -18,15 +18,15 @@ new box or one already running.
 
 | | |
 |---|---|
-| **Version** | 0.22.0, with control panel 0.22.0.5. Control panel 0.22.0.5 makes the export's row estimate follow the chosen outcome (see [the 0.22.0.5 notes](#0220-with-control-panel-02205)); 0.22.0.4 added the Download Center (see [the 0.22.0.4 notes](#0220-with-control-panel-02204)). A gateway already on 0.22.0 only needs the control panel updated. |
-| **File** | `fireflo-0.22.0-linux-x86_64.tar.gz` |
-| **SHA-256** | `4f5bfa6fd6940f5dca535388f84d008386c1f616c67586a144efb2874646b304` |
-| **Built** | 2026-12-16, from gateway commit `2648d94b` (tag `v0.22.0`); re-cut 2026-12-21 with control panel `v0.22.0.5` (the gateway binary is unchanged), see [the 0.22.0.5 notes](#0220-with-control-panel-02205) and [the 0.22.0 notes](#0220-with-control-panel-02200) |
-| **Control panel** | 0.22.0.5, included at `panel/`, from commit `8633b6d` (tag `v0.22.0.5`) |
+| **Version** | 0.23.1, with control panel 0.23.1.0. The call record purge previews what it will delete, runs in the background and can be followed and stopped; every move, summary and purge is logged to a file; new `fireflo cdr report`, `cdr days` and `usage check`; a database size warning; and the time the router waits for the queue server is measured and shown on the Connectivity monitor (see [the 0.23.1 notes](#0231-with-control-panel-02310)). Schema 1.143.0. |
+| **File** | `fireflo-0.23.1-linux-x86_64.tar.gz` |
+| **SHA-256** | `60b094396d085a41ca245d6b49d0ca818dcbf9863d6b188d284a6a5307dc66f8` |
+| **Built** | 2026-12-27, from gateway commit `5da2b6dd` (tag `v0.23.1`) |
+| **Control panel** | 0.23.1.0, included at `panel/`, from commit `020f183` (tag `v0.23.1.0`) |
 | **SMPPSim** | included at `smppsim/` — third-party test SMSC, GPL-2, its licence and source beside it; installed only with `--with-smppsim` |
 | **REST panel** | not included — unchanged at 0.11.0.0, see [the 0.11.3 notes](#earlier-builds) |
 | **Platform** | linux-x86_64 — a native image, it will not run on another architecture |
-| **ARM (aarch64)** | `fireflo-0.22.0-linux-jvm.tar.gz`, SHA-256 `e76c11c6db23023ccf6506cca25b5c3cd8cbfd6ee39b2fd4621bdc1ba6d9f316`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
+| **ARM (aarch64)** | `fireflo-0.23.1-linux-jvm.tar.gz`, SHA-256 `55a556e0c01bd90675b2abd7eba7baa8b08309994c21a9cbbede36fb021c8fa1`, checksummed in `SHA256SUMS-jvm` — the same release with the Java build of the gateway. Needs Java 25 installed first; see [ARM servers](#arm-servers-the-java-build) |
 
 
 
@@ -56,7 +56,7 @@ If it names any other fingerprint, stop and ask us before installing.
 ## ARM servers: the Java build
 
 The native gateway is compiled for x86-64; on an ARM server it fails at once with
-`Exec format error`. `fireflo-0.22.0-linux-jvm.tar.gz` is the same release —
+`Exec format error`. `fireflo-0.23.1-linux-jvm.tar.gz` is the same release —
 control panel, SMPPSim, scripts — with the **Java build** of the gateway in
 `gateway/`, which runs on any 64-bit Linux.
 
@@ -79,7 +79,7 @@ Then verify it the same way, against its own checksum file:
 ```
 gpg --verify SHA256SUMS-jvm.asc SHA256SUMS-jvm
 sha256sum -c SHA256SUMS-jvm
-tar xzf fireflo-0.22.0-linux-jvm.tar.gz && cd fireflo-0.22.0-linux-jvm
+tar xzf fireflo-0.23.1-linux-jvm.tar.gz && cd fireflo-0.23.1-linux-jvm
 ```
 
 and follow [Install on a blank server](#install-on-a-blank-server) from step 3
@@ -134,7 +134,7 @@ licence stops is picking up configuration changes.
 ### 1. Put the release on the host
 
 ```
-scp fireflo-0.22.0-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
+scp fireflo-0.23.1-linux-x86_64.tar.gz SHA256SUMS SHA256SUMS.asc SIGNING-KEY.asc setup.sh root@newhost:/root/
 ```
 
 ### 2. Verify it before anything else
@@ -177,8 +177,8 @@ before anything else (the summary `setup.sh` prints has the lines).
 ### 5. Unpack
 
 ```
-tar xzf fireflo-0.22.0-linux-x86_64.tar.gz
-cd fireflo-0.22.0-linux-x86_64
+tar xzf fireflo-0.23.1-linux-x86_64.tar.gz
+cd fireflo-0.23.1-linux-x86_64
 ```
 
 Read `MANIFEST`. It names the version, the commit and the platform this binary
@@ -408,7 +408,7 @@ sudo -u postgres createuser --pwprompt fireflo
 sudo -u postgres createdb --owner=fireflo fireflo
 umask 077 && printf '%s' 'THE-DB-PASSWORD' > /root/fireflo-db.pw
 
-tar xzf fireflo-0.22.0-linux-x86_64.tar.gz      # after verifying it
+tar xzf fireflo-0.23.1-linux-x86_64.tar.gz      # after verifying it
 sudo ./setup.sh --role all --broker kafka --configure-gateway -- \
     --config-source db --bootstrap \
     --db-name fireflo --db-user fireflo --db-password-file /root/fireflo-db.pw
@@ -450,7 +450,7 @@ it for you on this path:
 
 ```
 sudo ./setup.sh --role all --broker kafka
-cd fireflo-0.22.0-linux-x86_64
+cd fireflo-0.23.1-linux-x86_64
 sudo ./scripts/fireflo-install update --from ./gateway --kafka-bootstrap 127.0.0.1:9092 --migrate
 ```
 
@@ -603,7 +603,9 @@ before another machine can take it.
 ## Earlier builds
 
 **Only the current release is published here.** Builds before 0.12.10 have been
-withdrawn and their tarballs removed from this tree. 0.22.0's fifth tarballs (with control panel 0.22.0.4) are in this
+withdrawn and their tarballs removed from this tree. 0.23.0 was cut but never published (0.23.1 carries
+it). 0.22.0's last tarballs (with control panel 0.22.0.5) are in this
+repository's history at commit `bab2976`. 0.22.0's fifth tarballs (with control panel 0.22.0.4) are in this
 repository's history at commit `37d3cc8`. 0.22.0's fourth tarballs (with control panel 0.22.0.3) are in this
 repository's history at commit `6dcffbf`. 0.22.0's third tarballs (with control panel 0.22.0.2) are in this
 repository's history at commit `9577cd9`. 0.22.0's second tarballs (with control panel 0.22.0.1) are in this
@@ -669,6 +671,100 @@ this repository's history at commit `adf5cca`. 0.11.3's last tarball is in
 this repository's history at commit `2af1923`. 0.11.0's is still in this
 repository's history, at commit `42d506e`, and is where the REST panel lives
 for now.
+
+### 0.23.1 with control panel 0.23.1.0
+
+Gateway `main` at the `chore(release): 0.23.1` commit, tag `v0.23.1`. Control panel `main` at `020f183`, tag
+`v0.23.1.0`. Schema **1.143.0** (one migration: three new tables and two settings; nothing existing changes).
+
+0.23.0 was cut and installed on two servers on 2026-12-27 but never published. 0.23.1 is 0.23.0 plus the router
+hand-over timing below; everything else here is what 0.23.0 brought.
+
+**New in 0.23.1: the router's hand-over time**
+Every message on its way to a vendor, and every receipt on its way back to a customer, waits for Kafka to confirm
+the router's batch. When that confirmation is slow, the gateway goes on accepting, sends nothing for some seconds
+and then sends everything at once. Nothing recorded it.
+
+- **Health** (`backbone.router.commit`): the typical and the longest hand-over in the last five seconds and five
+  minutes, how long the one in progress has waited, and how many took a second or more since the gateway started.
+- **The log**: `kafka.router.commit.slow` for a hand-over of a second or more, at most once every ten seconds.
+- **The installer's check** prints the typical and worst figure, and warns while one has waited two seconds.
+- **Control panel, Connectivity**: a strip while sending is paused waiting for Kafka, another for five minutes
+  after such a pause, and otherwise one line with the typical and worst hand-over.
+- No setting, no schema change.
+
+**What changes**
+The call record purge says what it will do before it does it, can be followed while it runs, and leaves a record.
+A purge that crawled on a database whose oldest table could not be dropped whole is fixed.
+
+**The purge**
+- **The slow purge.** One step asked for the receipts of every old message and searched every archive table for
+  them, batch after batch: ten thousand rows every two minutes on a large database. It now covers only the
+  messages in the tables about to be dropped, and does not run when no table is dropped.
+- **A preview first.** `fireflo usage purge` lists the days, which tables are dropped whole (their disk space
+  returns at once) and which are only emptied row by row (the table keeps its space), and the first day a later
+  purge would drop those whole. `--dry-run` shows the preview and deletes nothing.
+- **A question.** It asks for the cut-off day to be typed. `FIREFLO_CDR_PURGE=true` answers it for a script, as
+  before; `--yes` needs that variable too.
+- **In the background.** The run is detached from the terminal, so a closed window or a dropped SSH session does
+  not end it. `--status` shows the step, the rows gone, the pace and the time left from any session; `--stop`
+  ends it after its current batch. What a stopped or killed purge deleted stays deleted; the next run carries on.
+- **One at a time, and out of the way.** A second purge is refused while one runs. Between batches a purge waits
+  while the archive move or the nightly summary is at work.
+- **A floor.** A purge keeping fewer than 60 days is refused (`smsg.cdr.keep.days.min`).
+- `--keep-days N` or `--before YYYY-MM-DD` name the window (`FIREFLO_CDR_KEEP_DAYS` still works).
+- Still a command only. Nothing schedules a purge and the control panel cannot start one.
+
+**What is left on file**
+- **A log file.** Every archive move, summary run and purge writes one line per step to `archive-YYYY-MM.log` in
+  the gateway's log directory: always on, one file a month, never deleted by the installer's log sweep.
+- **Three tables.** `cdr_purge_run` (every purge, updated every few seconds while it runs), `usage_rollup_run`
+  (every summary run) and `cdr_day` (one row per billing day, kept after the day's call records are purged: the
+  summary's messages and outcomes, the call records' own count and whether the two agreed).
+- **Three commands.** `fireflo cdr report` (the call records on one screen), `fireflo cdr days` (the register of
+  days) and `fireflo usage check` (count each day's call records against its summary).
+
+**A size warning**
+- Set `smsg.cdr.size.budget.gb` and `fireflo health` and the control panel warn when the database is past that
+  size, or within a week of it at the present growth. A warning only: nothing is deleted.
+
+**Control panel**
+- **Reports → Archives → Call records** gains a read-only block: the database's size against its budget, the
+  newest purge (followed live while it runs), the summary runs, and the days with each day's check. It lists the
+  purge commands; it has no control that runs one.
+
+**Database and settings**
+- Migration **V1.143.0**: tables `cdr_purge_run`, `usage_rollup_run` and `cdr_day` (filled from `usage_daily`,
+  one row per day already summarised). No call record table, index or view changes.
+- Two settings, neither given a value: `smsg.cdr.keep.days.min` (60 when not set) and `smsg.cdr.size.budget.gb`
+  (no warning when not set).
+
+**Upgrade**
+From 0.22.0: `fireflo-install update … --migrate`, then the control panel (`fireflo-panel-install update`). The
+migration is small and quick.
+From 0.23.0: the gateway binary and the control panel; no migration.
+
+**Check before upgrading if you purge with a window under 60 days.** Such a purge is refused from 0.23.0 until
+`smsg.cdr.keep.days.min` is set to the window you mean.
+
+**Good to know**
+- The size warning reads the database's own size. It cannot see the free space on the disk, or anything else on
+  it (a message broker's data, logs).
+- A table that still holds newer rows keeps its disk space after a purge empties the old ones; the preview says
+  when a later purge can drop it whole.
+- The nightly summary now also counts two days of call records a night against their summaries (yesterday, and
+  the oldest day whose outcomes could still change): two extra reads of one day each.
+
+**Checked before release**
+- Gateway unit suites; database-backed tests of the purge (rows deleted and tables dropped, late receipts, a stop,
+  a second purge refused, the floor, a day not summarised), the day register and the size warning; the existing
+  archive move and summary tests. The native build's start-up checks. Control panel unit tests, type check, lint.
+- On a pre-production server: the update and migration, the new commands, a purge preview, the log file, the
+  health warning field and the control panel's queries.
+- The hand-over timing on a staging gateway with the queue server slowed and frozen on purpose: the figures, the
+  log line and the installer's check all showed the pause.
+- Not checked: a purge of a large database end to end with the new code (the fix is tested on small ones), and
+  the control panel's new blocks in a browser.
 
 ### 0.22.0 with control panel 0.22.0.5
 
